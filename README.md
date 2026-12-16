@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OTS Communications website
 
-## Getting Started
+Static, mobile-first Next.js website for OTS Communications. The visual system follows the live site's cream and navy palette, blue display type and editorial grid layouts.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Run `npm run build` and `npm run lint` before deployment.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Page content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Route content is maintained in `lib/site-content.ts` and rendered by the static catch-all route in `app/[...slug]/page.tsx`. The data includes the proposal's 18-page plan, the Insights section and four answer-first article pages.
 
-## Learn More
+The Pune, Delhi NCR and Bengaluru city pages are built as drafts with `noindex` because the proposal says to confirm those service areas first. The existing `/elementor-page-74/` URL is retained but excluded from indexing until its final content is confirmed. Individual industry pages should only be added for the top two sectors after enquiry data is available.
 
-To learn more about Next.js, take a look at the following resources:
+## SEO / GEO / AEO foundation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Each content page has a title, description, canonical URL and Open Graph metadata.
+- Organization and website JSON-LD are emitted site-wide; BTL pages include Service schema and visible FAQ answers with FAQPage schema.
+- Article pages include Article schema. `app/sitemap.ts` excludes pages marked `indexable: false`; `app/robots.ts` publishes the sitemap.
+- Legacy `/about-us/`, `/contact-us/` and `/home/` URLs redirect permanently to their canonical pages.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Before production
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Confirm whether OTS serves Pune, Delhi NCR and Bengaluru; remove `noindex` only after approval.
+- Supply the first three case-study briefs, locations, approved images/video, results and client permissions.
+- Confirm OTS phone, WhatsApp, postal address/map details and official social profile URLs before adding them to the website or structured data.
+- The enquiry form currently opens a prefilled email draft; connect an approved form service if server-side submissions are required.
+- Review the privacy policy and terms before adding analytics or other tracking.

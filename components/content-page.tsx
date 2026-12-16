@@ -1,0 +1,192 @@
+import Link from "next/link";
+import { EnquiryForm } from "@/components/enquiry-form";
+import { getPageFaqs, type SitePage } from "@/lib/site-content";
+
+type ContentPageProps = {
+  page: SitePage;
+};
+
+function ContactDetails() {
+  return (
+    <aside className="contact-details">
+      <p className="eyebrow">Reach us directly</p>
+      <h2>Let&apos;s make something people remember.</h2>
+      <div className="contact-detail">
+        <span>Email</span>
+        <a href="mailto:james@otscommunications.com">james@otscommunications.com</a>
+      </div>
+      <div className="contact-detail">
+        <span>Founder &amp; CEO</span>
+        <p>James Varghese</p>
+      </div>
+      <div className="contact-detail">
+        <span>Company</span>
+        <p>OTS Communications (I) Pvt Ltd</p>
+      </div>
+      <p className="contact-response">We usually reply within one business day.</p>
+    </aside>
+  );
+}
+
+export function ContentPage({ page }: ContentPageProps) {
+  const isContact = page.path === "contact";
+  const isPortfolio = page.path === "portfolio";
+  const faqs = getPageFaqs(page.path);
+  const isService = page.path === "btl-activations" || page.path.startsWith("btl-activations/");
+  const isArticle = page.path.startsWith("insights/");
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": isContact ? "ContactPage" : isArticle ? "Article" : "WebPage",
+            name: page.title,
+            description: page.description,
+            url: `https://otscommunications.com/${page.path}/`,
+            ...(isArticle
+              ? {
+                  headline: page.title,
+                  publisher: { "@id": "https://otscommunications.com/#organization" },
+                  mainEntityOfPage: `https://otscommunications.com/${page.path}/`,
+                }
+              : {}),
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
+      {isService && page.indexable !== false && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Service",
+              name: page.path === "btl-activations" ? "BTL brand activation services" : page.title,
+              serviceType: page.keyword,
+              description: page.description,
+              provider: { "@id": "https://otscommunications.com/#organization" },
+              url: `https://otscommunications.com/${page.path}/`,
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
+      {faqs.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: { "@type": "Answer", text: faq.answer },
+              })),
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
+      <section className={`inner-hero${isPortfolio ? " portfolio-hero" : ""}`}>
+        <div className="content-wrap inner-hero-inner">
+          <div className="breadcrumbs"><Link href="/">Home</Link><span>/</span><span>{page.eyebrow}</span></div>
+          <p className="eyebrow"><span className="eyebrow-dot" /> {page.eyebrow}</p>
+          <h1>{page.title}</h1>
+          <p className="inner-hero-description">{page.description}</p>
+          {isContact && <a className="button button-dark" href="mailto:james@otscommunications.com">Email OTS <span aria-hidden="true">↗</span></a>}
+          <span className="inner-hero-index">OTS / {page.path.replaceAll("/", " / ").toUpperCase()}</span>
+        </div>
+        <div className="inner-hero-art" aria-hidden="true"><div /><span>OTS</span></div>
+      </section>
+
+      {page.introNote && (
+        <div className="content-wrap intro-note"><span>NOTE</span><p>{page.introNote}</p></div>
+      )}
+
+      {page.stats && (
+        <section className="stats-strip content-wrap">
+          {page.stats.map((stat) => (
+            <div className="stat-item" key={stat.value}>
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {isContact ? (
+        <section className="contact-layout content-wrap">
+          <ContactDetails />
+          <EnquiryForm />
+        </section>
+      ) : (
+        <div className="content-sections">
+          {page.sections.map((section, index) => (
+            <section className={`content-section${index % 2 === 1 ? " section-tinted" : ""}`} key={`${page.path}-${section.title}`}>
+              <div className="content-wrap content-section-inner">
+                <div className="section-number">{String(index + 1).padStart(2, "0")}</div>
+                <div className="content-section-main">
+                  {section.eyebrow && <p className="eyebrow">{section.eyebrow}</p>}
+                  <h2>{section.title}</h2>
+                  <p className="section-copy">{section.copy}</p>
+                  {section.items && (
+                    <ul className="detail-list">
+                      {section.items.map((item) => <li key={item}><span aria-hidden="true">↗</span>{item}</li>)}
+                    </ul>
+                  )}
+                  {section.cards && (
+                    <div className={`content-card-grid${isPortfolio ? " portfolio-grid" : ""}`}>
+                      {section.cards.map((card, cardIndex) => {
+                        const content = (
+                          <>
+                            <span className="content-card-index">{String(cardIndex + 1).padStart(2, "0")}</span>
+                            {card.label && <span className="eyebrow">{card.label}</span>}
+                            <h3>{card.title}</h3>
+                            <p>{card.copy}</p>
+                            {card.href && <span className="content-card-arrow" aria-hidden="true">↗</span>}
+                          </>
+                        );
+
+                        return card.href ? (
+                          <Link className="content-card" href={card.href} key={card.title}>{content}</Link>
+                        ) : (
+                          <article className="content-card" key={card.title}>{content}</article>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </section>
+          ))}
+        </div>
+      )}
+
+      {faqs.length > 0 && (
+        <section className="faq-section content-wrap">
+          <p className="eyebrow">Straight answers</p>
+          <h2>Frequently asked questions<span className="blue-period">.</span></h2>
+          <div className="faq-list">
+            {faqs.map((faq) => (
+              <details className="faq-item" key={faq.question}>
+                <summary>{faq.question}<span aria-hidden="true">+</span></summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {!isContact && page.path !== "privacy-terms" && (
+        <section className="page-cta content-wrap">
+          <div>
+            <p className="eyebrow">Have a brief?</p>
+            <h2>Let&apos;s put your brand<br />where attention is.</h2>
+          </div>
+          <Link className="button button-dark" href="/contact/">Start a conversation <span aria-hidden="true">↗</span></Link>
+        </section>
+      )}
+    </>
+  );
+}
