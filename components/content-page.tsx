@@ -1,6 +1,26 @@
 import Link from "next/link";
 import { EnquiryForm } from "@/components/enquiry-form";
-import { getPageFaqs, type SitePage } from "@/lib/site-content";
+
+type ContentSection = {
+  eyebrow?: string;
+  title: string;
+  copy: string;
+  items?: string[];
+  cards?: { title: string; copy: string; href?: string; label?: string }[];
+};
+
+type SitePage = {
+  path: string;
+  title: string;
+  eyebrow: string;
+  description: string;
+  keyword: string;
+  indexable?: boolean;
+  introNote?: string;
+  faqs?: { question: string; answer: string }[];
+  stats?: { value: string; label: string }[];
+  sections: ContentSection[];
+};
 
 type ContentPageProps = {
   page: SitePage;
@@ -31,7 +51,7 @@ function ContactDetails() {
 export function ContentPage({ page }: ContentPageProps) {
   const isContact = page.path === "contact";
   const isPortfolio = page.path === "portfolio";
-  const faqs = getPageFaqs(page.path);
+  const faqs = page.faqs ?? [];
   const isService = page.path === "btl-activations" || page.path.startsWith("btl-activations/");
   const isArticle = page.path.startsWith("insights/");
 

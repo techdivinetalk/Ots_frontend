@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useRef } from "react";
 
 const navigation = [
   { label: "Home", href: "/" },
@@ -10,22 +13,30 @@ const navigation = [
 ];
 
 export function SiteHeader() {
+  const mobileMenuRef = useRef<HTMLDetailsElement>(null);
+
+  function closeMobileMenu() {
+    if (mobileMenuRef.current) {
+      mobileMenuRef.current.open = false;
+    }
+  }
+
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link className="brand" href="/" aria-label="OTS Communications home">
+        <Link className="brand" href="/" aria-label="OTS Communications home" onClick={closeMobileMenu}>
           <span className="brand-icon" aria-hidden="true"><i /><i /><i /></span>
           <span className="brand-wordmark">OTS<small>COMMUNICATIONS</small></span>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
+          {navigation.map((item) => <Link href={item.href} key={item.href} onClick={closeMobileMenu}>{item.label}</Link>)}
         </nav>
-        <Link className="header-cta" href="/contact/">Brief us <span aria-hidden="true">↗</span></Link>
-        <details className="mobile-menu">
-          <summary aria-label="Open navigation menu"><span /><span /></summary>
+        <Link className="header-cta" href="/contact/" onClick={closeMobileMenu}>Brief us <span aria-hidden="true">↗</span></Link>
+        <details className="mobile-menu" ref={mobileMenuRef}>
+          <summary aria-label="Toggle navigation menu"><span /><span /></summary>
           <nav aria-label="Mobile navigation">
-            {navigation.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
-            <Link href="/contact/">Brief us ↗</Link>
+            {navigation.map((item) => <Link href={item.href} key={item.href} onClick={closeMobileMenu}>{item.label}</Link>)}
+            <Link href="/contact/" onClick={closeMobileMenu}>Brief us ↗</Link>
           </nav>
         </details>
       </div>

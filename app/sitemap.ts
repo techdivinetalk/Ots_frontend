@@ -1,13 +1,33 @@
 import type { MetadataRoute } from "next";
-import { sitePages } from "@/lib/site-content";
 
 const siteUrl = "https://otscommunications.com";
+const pagePaths = [
+  "about",
+  "services",
+  "deliverables",
+  "portfolio",
+  "contact",
+  "btl-activations",
+  "btl-activations/mall-activations",
+  "btl-activations/sampling",
+  "btl-activations/retail-in-store",
+  "btl-activations/society-activations",
+  "btl-activations/college-activations",
+  "btl-activations/rural-activations",
+  "btl-activations/roadshows",
+  "btl-activations/launches-events",
+  "industries",
+  "privacy-terms",
+  "insights",
+  "insights/what-is-btl-activation",
+  "insights/btl-vs-atl",
+  "insights/measuring-btl-activation",
+  "insights/btl-activation-brief",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${siteUrl}/` },
-    ...sitePages
-      .filter((page) => page.indexable !== false)
-      .map((page) => ({ url: `${siteUrl}/${page.path}/` })),
+    ...pagePaths.map((path) => ({ url: `${siteUrl}/${path}/` })),
   ];
 }
