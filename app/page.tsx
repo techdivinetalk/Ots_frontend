@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const services = [
   {
@@ -87,6 +88,15 @@ export default function Home() {
         </div>
         <div className="hero-index"><span>01</span> / 05&nbsp; —&nbsp; INTEGRATED MEDIA, INDIA</div>
       </section>
+
+      <div className="home-about-image">
+        <Image
+          src="/about-section.jpg"
+          alt="A digital brand campaign displayed in a busy shopping mall"
+          fill
+          sizes="100vw"
+        />
+      </div>
 
       <section className="intro-section content-wrap section-grid" id="about">
         <div className="section-number">01</div>

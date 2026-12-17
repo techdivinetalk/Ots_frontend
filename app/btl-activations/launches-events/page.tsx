@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { ContentPage } from "@/components/content-page";
+import { ContentPage, type SitePage } from "@/components/content-page";
 
-const page = {
+const page: SitePage = {
     path: "btl-activations/launches-events",
     title: "Product launches and events people remember.",
     eyebrow: "Product launches & events",

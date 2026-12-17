@@ -9,7 +9,7 @@ type ContentSection = {
   cards?: { title: string; copy: string; href?: string; label?: string }[];
 };
 
-type SitePage = {
+export type SitePage = {
   path: string;
   title: string;
   eyebrow: string;

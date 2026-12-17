@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { ContentPage } from "@/components/content-page";
+import { ContentPage, type SitePage } from "@/components/content-page";
 
-const page = {
+const page: SitePage = {
     path: "services",
     title: "One connected media plan. Made to move people.",
     eyebrow: "The index",

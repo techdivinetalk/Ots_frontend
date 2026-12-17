@@ -31,12 +31,12 @@ export function SiteHeader() {
         <nav className="desktop-nav" aria-label="Main navigation">
           {navigation.map((item) => <Link href={item.href} key={item.href} onClick={closeMobileMenu}>{item.label}</Link>)}
         </nav>
-        <Link className="header-cta" href="/contact/" onClick={closeMobileMenu}>Brief us <span aria-hidden="true">↗</span></Link>
+        <Link className="header-cta" href="/contact/" onClick={closeMobileMenu}>Brief us </Link>
         <details className="mobile-menu" ref={mobileMenuRef}>
           <summary aria-label="Toggle navigation menu"><span /><span /></summary>
           <nav aria-label="Mobile navigation">
             {navigation.map((item) => <Link href={item.href} key={item.href} onClick={closeMobileMenu}>{item.label}</Link>)}
-            <Link href="/contact/" onClick={closeMobileMenu}>Brief us ↗</Link>
+            <Link href="/contact/" onClick={closeMobileMenu}>Brief us </Link>
           </nav>
         </details>
       </div>

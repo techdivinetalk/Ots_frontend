@@ -29,14 +29,30 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   font-size: 16px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 button,
@@ -241,8 +257,8 @@ textarea {
   font-family: var(--font-geist-sans), Arial, sans-serif;
   font-size: clamp(58px, 8vw, 122px);
   font-weight: 900;
-  letter-spacing: -0.095em;
-  line-height: 0.88;
+  letter-spacing: -0.07em;
+  line-height: 0.94;
 }
 
 .hero-copy h1 span,
@@ -438,6 +454,20 @@ textarea {
   color: var(--ink);
 }
 
+.home-about-image {
+  position: relative;
+  width: 100%;
+  height: clamp(220px, 32vw, 570px);
+  overflow: hidden;
+  border-bottom: 1px solid var(--ink);
+  background: var(--ink);
+}
+
+.home-about-image img {
+  object-fit: cover;
+  object-position: center 44%;
+}
+
 .intro-section {
   display: grid;
   padding-top: 120px;
@@ -464,7 +494,7 @@ textarea {
   font-family: var(--font-geist-sans), Arial, sans-serif;
   font-size: clamp(38px, 5vw, 70px);
   font-weight: 850;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.055em;
   line-height: 0.98;
 }
 
@@ -520,7 +550,7 @@ textarea {
 .section-heading h2,
 .client-head h2 {
   margin-top: 17px;
-  font-size: clamp(52px, 7vw, 96px);
+  font-size: clamp(46px, 6vw, 88px);
 }
 
 .blue-period {
@@ -1026,7 +1056,7 @@ textarea {
   font-family: var(--font-geist-sans), Arial, sans-serif;
   font-size: clamp(36px, 5vw, 68px);
   font-weight: 850;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.055em;
   line-height: 1;
 }
 
@@ -1133,7 +1163,7 @@ a.content-card:hover {
   font-family: var(--font-geist-sans), Arial, sans-serif;
   font-size: clamp(36px, 5vw, 65px);
   font-weight: 850;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.055em;
   line-height: 1;
 }
 
@@ -1336,6 +1366,65 @@ a.content-card:hover {
   line-height: 1.5;
 }
 
+@media (max-width: 1000px) and (min-width: 761px) {
+  .header-inner {
+    width: calc(100% - 48px);
+    grid-template-columns: 1fr auto;
+    column-gap: 16px;
+  }
+
+  .desktop-nav,
+  .header-cta {
+    display: none;
+  }
+
+  .mobile-menu {
+    position: relative;
+    display: block;
+  }
+
+  .mobile-menu summary {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--ink);
+    cursor: pointer;
+    place-content: center;
+    gap: 5px;
+    list-style: none;
+  }
+
+  .mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-menu summary span {
+    width: 18px;
+    height: 1px;
+    background: var(--ink);
+  }
+
+  .mobile-menu nav {
+    position: absolute;
+    top: 52px;
+    right: 0;
+    display: flex;
+    width: min(320px, calc(100vw - 48px));
+    padding: 14px 18px;
+    border: 1px solid var(--ink);
+    background: var(--paper-light);
+    flex-direction: column;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .mobile-menu nav a {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    font-weight: 700;
+  }
+}
+
 @media (max-width: 1050px) {
   .header-inner {
     grid-template-columns: 1fr auto auto;
@@ -1367,6 +1456,12 @@ a.content-card:hover {
   .inner-hero-art {
     right: 40px;
     opacity: 0.55;
+  }
+}
+
+@media (max-width: 1000px) and (min-width: 761px) {
+  .header-inner {
+    grid-template-columns: 1fr auto;
   }
 }
 
@@ -1460,6 +1555,11 @@ a.content-card:hover {
     border-bottom: 1px solid var(--line);
     font-size: 13px;
     font-weight: 700;
+  }
+
+  .mobile-menu summary {
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .home-hero {
@@ -1604,7 +1704,7 @@ a.content-card:hover {
   }
 
   .tool-card > p:last-of-type {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .client-head {
@@ -1775,7 +1875,7 @@ a.content-card:hover {
   }
 
   .content-card p {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .content-card-index {
@@ -1815,11 +1915,11 @@ a.content-card:hover {
 
   .faq-item summary {
     min-height: 62px;
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .faq-item > p {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .contact-layout {
@@ -1886,6 +1986,84 @@ a.content-card:hover {
 
   .inner-hero-art {
     display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .content-wrap {
+    width: calc(100% - 36px);
+  }
+
+  .home-hero {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(48px, 13vw, 68px);
+  }
+
+  .hero-copy h1 small {
+    max-width: 100%;
+    font-size: 11px;
+    letter-spacing: 1.6px;
+  }
+
+  .hero-art {
+    min-height: 280px;
+  }
+
+  .home-about-image {
+    height: 230px;
+  }
+
+  .section-heading h2,
+  .client-head h2 {
+    font-size: clamp(42px, 11vw, 58px);
+  }
+
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tool-card {
+    min-height: 0;
+    padding: 25px 22px;
+  }
+
+  .tool-card > p:last-of-type {
+    max-width: 460px;
+    font-size: 13px;
+  }
+
+  .content-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .content-card {
+    min-height: 150px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portfolio-grid .content-card h3 {
+    font-size: 18px;
+    overflow-wrap: anywhere;
+  }
+
+  .quote-band {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .quote-band blockquote {
+    font-size: clamp(35px, 9vw, 48px);
+  }
+
+  .contact-details a {
+    overflow-wrap: anywhere;
   }
 }
 
