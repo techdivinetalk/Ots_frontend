@@ -890,24 +890,6 @@ textarea {
   color: var(--blue);
 }
 
-.legacy-redirect {
-  display: grid;
-  min-height: 45vh;
-  align-content: center;
-  justify-items: start;
-  gap: 12px;
-}
-
-.legacy-redirect p {
-  margin: 0;
-}
-
-.legacy-redirect a {
-  border-bottom: 1px solid currentColor;
-  color: var(--blue);
-  font-weight: 700;
-}
-
 .inner-hero h1 {
   position: relative;
   z-index: 1;
