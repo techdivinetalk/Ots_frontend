@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "btl-activations/sampling",
-    title: "Product sampling that puts trial in reach.",
+    title: "Product Sampling Campaigns",
     eyebrow: "Sampling campaigns",
     description: "Plan product sampling across stores, events and neighbourhoods with trained teams, defined audiences and clear reporting.",
     keyword: "product sampling agency India",

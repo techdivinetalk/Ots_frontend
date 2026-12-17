@@ -1,5 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ApiClientGrid, ApiHomeServices, ApiHomeTools } from "@/components/api-directory";
+import { createPageMetadata } from "@/lib/site-seo";
+
+export const metadata = createPageMetadata({
+  path: "",
+  title: "BTL Activation Agency in Mumbai",
+  description: "OTS Communications plans BTL activations and integrated media campaigns across Mumbai and India, from audience strategy to on-ground execution.",
+  keyword: "BTL activation agency Mumbai",
+});
 
 const services = [
   {
@@ -165,16 +174,7 @@ export default function Home() {
             </div>
             <p className="section-aside">One connected media plan.<br />Made to move people.</p>
           </div>
-          <div className="service-list">
-            {services.map((service) => (
-              <Link className="service-row" href={service.href} key={service.number}>
-                <span className="service-number">{service.number}</span>
-                <h3>{service.title}</h3>
-                <p>{service.detail}</p>
-                <span className="row-arrow" aria-hidden="true">↗</span>
-              </Link>
-            ))}
-          </div>
+          <ApiHomeServices fallback={services} />
           <Link className="text-link" href="/services/">See all services <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
@@ -199,23 +199,14 @@ export default function Home() {
             Data to plan it. Technology to prove it.<br />People to make it happen.
           </p>
         </div>
-        <div className="tool-grid">
-          {[
-            ["MEASURE", "BARC Data", "A set-up to design, commission, supervise and own an accurate, reliable and timely television audience measurement system."],
-            ["READERSHIP", "IRS Data", "Census-level readership statistics to help make tactical campaign investment work harder."],
-            ["AD-TECH", "DOOHIT", "A full-stack AI ad-tech platform for OOH and DOOH — from discovery to campaign performance."],
-            ["PLAN", "Roadstar", "Plans the right reach and frequency for OOH, so budgets land where attention is."],
-            ["VERIFY", "Valudate", "Tamper-proof third-party monitoring — independent proof that what was booked actually ran."],
-            ["TRACK", "Time Monitoring", "OOH Adex tracking and competitive intelligence, so you always know where you stand."],
-          ].map(([label, title, copy]) => (
-            <article className="tool-card" key={title}>
-              <p className="eyebrow">{label}</p>
-              <h3>{title}</h3>
-              <p>{copy}</p>
-              <span className="card-cross" aria-hidden="true">+</span>
-            </article>
-          ))}
-        </div>
+        <ApiHomeTools fallback={[
+  { label: "Measure", name: "BARC Data", description: "Television audience measurement for media planning." },
+  { label: "Readership", name: "IRS Data", description: "Readership data to help guide campaign investment." },
+  { label: "Ad-tech", name: "DOOHIT", description: "Ad-tech for out-of-home and digital out-of-home campaigns." },
+  { label: "Plan", name: "Roadstar", description: "Out-of-home reach and frequency planning." },
+  { label: "Verify", name: "Valudate", description: "Independent campaign monitoring and delivery checks." },
+  { label: "Track", name: "Time Monitoring", description: "Out-of-home advertising and competitive intelligence." },
+]} />
       </section>
 
       <section className="client-section">
@@ -225,11 +216,7 @@ export default function Home() {
             <h2>Brands we&apos;ve<br /><span>partnered with.</span></h2>
             <Link className="text-link" href="/portfolio/">Explore our portfolio <span aria-hidden="true">↗</span></Link>
           </div>
-          <div className="client-grid">
-            {clients.map((client, index) => (
-              <div className={`client-name client-${index + 1}`} key={client}>{client}</div>
-            ))}
-          </div>
+          <ApiClientGrid fallbackNames={clients} />
         </div>
       </section>
 

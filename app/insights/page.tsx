@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "insights",
-    title: "Ideas for brands that want to be remembered.",
+    title: "BTL Marketing Guides & Insights",
     eyebrow: "Insights",
     description: "Guides and practical ideas on BTL activations, media planning, customer engagement and campaign measurement.",
     keyword: "BTL guides and FAQs",

@@ -4,6 +4,7 @@ import { absoluteSiteUrl } from "@/lib/site-seo";
 export const dynamic = "force-static";
 
 const pagePaths = [
+  "sitemap",
   "about",
   "services",
   "deliverables",

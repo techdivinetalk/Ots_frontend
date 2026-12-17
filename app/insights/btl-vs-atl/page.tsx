@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "insights/btl-vs-atl",
-    title: "BTL vs ATL marketing: what is the difference?",
+    title: "BTL vs ATL Marketing: Key Differences",
     eyebrow: "BTL field guide / 02",
     description: "ATL media builds broad awareness; BTL marketing creates more direct, targeted brand experiences. The right mix depends on the audience and campaign goal.",
     keyword: "BTL vs ATL",

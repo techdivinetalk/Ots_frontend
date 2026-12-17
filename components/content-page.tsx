@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EnquiryForm } from "@/components/enquiry-form";
+import { ApiDirectory, ApiSettings } from "@/components/api-directory";
 import { absoluteSiteUrl, organizationId, websiteId } from "@/lib/site-seo";
 
 type ContentSection = {
@@ -32,18 +33,12 @@ function ContactDetails() {
     <aside className="contact-details">
       <p className="eyebrow">Reach us directly</p>
       <h2>Let&apos;s make something people remember.</h2>
-      <div className="contact-detail">
-        <span>Email</span>
-        <a href="mailto:james@otscommunications.com">james@otscommunications.com</a>
-      </div>
+      <ApiSettings variant="contact" />
       <div className="contact-detail">
         <span>Founder &amp; CEO</span>
         <p>James Varghese</p>
       </div>
-      <div className="contact-detail">
-        <span>Company</span>
-        <p>OTS Communications (I) Pvt Ltd</p>
-      </div>
+      <ApiDirectory kind="team" embedded />
       <p className="contact-response">We usually reply within one business day.</p>
     </aside>
   );
@@ -60,6 +55,8 @@ function PageSections({ page, isPortfolio }: { page: SitePage; isPortfolio: bool
               {section.eyebrow && <p className="eyebrow">{section.eyebrow}</p>}
               <h2>{section.title}</h2>
               <p className="section-copy">{section.copy}</p>
+              {page.path === "about" && section.title === "Experience with a day-one mindset." && <ApiDirectory kind="team" embedded />}
+              {page.path === "about" && section.title === "A portfolio built on real partnerships." && <ApiDirectory kind="clients" embedded />}
               {section.items && (
                 <ul className="detail-list">
                   {section.items.map((item) => <li key={item}><span aria-hidden="true">↗</span>{item}</li>)}
@@ -86,6 +83,7 @@ function PageSections({ page, isPortfolio }: { page: SitePage; isPortfolio: bool
                   })}
                 </div>
               )}
+              {page.path === "privacy-terms" && index === 0 && <ApiDirectory kind="policies" embedded />}
             </div>
           </div>
         </section>
@@ -102,11 +100,31 @@ export function ContentPage({ page }: ContentPageProps) {
   const isArticle = page.path.startsWith("insights/");
   const pageUrl = absoluteSiteUrl(`/${page.path}/`);
   const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const parentPath = page.path.includes("/") ? page.path.split("/")[0] : null;
+  const parentCrumb = parentPath
+    ? {
+        label: parentPath === "btl-activations" ? "BTL activations" : "Insights",
+        href: `/${parentPath}/`,
+      }
+    : null;
+  const breadcrumbItems = [
+    { name: "Home", item: absoluteSiteUrl("/") },
+    ...(parentCrumb ? [{ name: parentCrumb.label, item: absoluteSiteUrl(parentCrumb.href) }] : []),
+    { name: page.eyebrow, item: pageUrl },
+  ];
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": isContact ? "ContactPage" : isArticle ? "Article" : "WebPage",
+        "@type": isContact
+          ? "ContactPage"
+          : isArticle
+            ? "Article"
+            : page.path === "about"
+              ? "AboutPage"
+              : page.path === "portfolio" || page.path === "insights"
+                ? "CollectionPage"
+                : "WebPage",
         "@id": `${pageUrl}#webpage`,
         name: page.title,
         description: page.description,
@@ -115,10 +133,15 @@ export function ContentPage({ page }: ContentPageProps) {
         isPartOf: { "@id": websiteId },
         about: { "@id": organizationId },
         breadcrumb: { "@id": breadcrumbId },
+        ...(isService && page.indexable !== false
+          ? { mainEntity: { "@id": `${pageUrl}#service` } }
+          : {}),
         ...(isArticle
           ? {
               headline: page.title,
               publisher: { "@id": organizationId },
+              author: { "@id": organizationId },
+              image: absoluteSiteUrl("/about-section.jpg"),
               mainEntityOfPage: pageUrl,
             }
           : {}),
@@ -126,20 +149,12 @@ export function ContentPage({ page }: ContentPageProps) {
       {
         "@type": "BreadcrumbList",
         "@id": breadcrumbId,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: absoluteSiteUrl("/"),
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: page.eyebrow,
-            item: pageUrl,
-          },
-        ],
+        itemListElement: breadcrumbItems.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: item.name,
+          item: item.item,
+        })),
       },
       ...(isService && page.indexable !== false
         ? [
@@ -184,7 +199,11 @@ export function ContentPage({ page }: ContentPageProps) {
         />
       <section className={`inner-hero${isPortfolio ? " portfolio-hero" : ""}`}>
         <div className="content-wrap inner-hero-inner">
-          <div className="breadcrumbs"><Link href="/">Home</Link><span>/</span><span>{page.eyebrow}</span></div>
+          <div className="breadcrumbs">
+            <Link href="/">Home</Link>
+            {parentCrumb && <><span>/</span><Link href={parentCrumb.href}>{parentCrumb.label}</Link></>}
+            <span>/</span><span>{page.eyebrow}</span>
+          </div>
           <p className="eyebrow"><span className="eyebrow-dot" /> {page.eyebrow}</p>
           <h1>{page.title}</h1>
           <p className="inner-hero-description">{page.description}</p>

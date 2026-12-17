@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "btl-activations/mall-activations",
-    title: "Mall activations that make people stop.",
+    title: "Mall Activation Agency in Mumbai",
     eyebrow: "Mall activations",
     description: "Create memorable brand experiences in shopping malls with activation formats planned around footfall, audience and venue permissions.",
     keyword: "mall activation agency Mumbai",

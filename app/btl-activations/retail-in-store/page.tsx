@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "btl-activations/retail-in-store",
-    title: "Retail and in-store promotions that move the last few metres.",
+    title: "Retail & In-Store Promotions",
     eyebrow: "Retail & in-store promotions",
     description: "Improve brand visibility at the point of choice with promoter deployment, merchandising, point-of-sale displays and in-store promotions.",
     keyword: "in-store promotion agency",

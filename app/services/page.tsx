@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "services",
-    title: "One connected media plan. Made to move people.",
+    title: "Integrated Media & Marketing Services",
     eyebrow: "The index",
     description: "Explore OTS integrated marketing services across BTL activations, ATL and OTT, out-of-home, visual merchandising and digital.",
     keyword: "integrated marketing agency Mumbai",

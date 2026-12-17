@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "insights/measuring-btl-activation",
-    title: "How to measure BTL activation ROI.",
+    title: "Measuring BTL Activation ROI",
     eyebrow: "BTL field guide / 03",
     description: "Measure BTL campaign ROI by defining the desired outcome first, choosing trackable indicators and comparing campaign results with the agreed objective and cost.",
     keyword: "how to measure BTL ROI",

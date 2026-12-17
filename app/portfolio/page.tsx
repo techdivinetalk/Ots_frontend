@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "portfolio",
-    title: "Good work is better when it travels.",
+    title: "Our Media & BTL Activation Work",
     eyebrow: "The portfolio",
     description: "A selection of brands OTS Communications has partnered with across integrated media and activation work.",
     keyword: "BTL activation case studies",

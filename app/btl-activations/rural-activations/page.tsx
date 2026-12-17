@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "btl-activations/rural-activations",
-    title: "Rural activations that travel further.",
+    title: "Rural Brand Activations in India",
     eyebrow: "Rural activations",
     description: "Take your brand closer to rural audiences through haat activities, mobile van campaigns and locally adapted on-ground experiences.",
     keyword: "rural activation agency India",

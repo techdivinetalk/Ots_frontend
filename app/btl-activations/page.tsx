@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "btl-activations",
-    title: "BTL activation agency in Mumbai.",
+    title: "BTL Activation Agency in Mumbai",
     eyebrow: "Built for participation",
     description: "OTS plans and delivers below-the-line brand activations across malls, retail, societies, campuses, rural markets and events.",
     keyword: "BTL agency in Mumbai",

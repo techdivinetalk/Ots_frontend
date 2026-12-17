@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "insights/what-is-btl-activation",
-    title: "What is a BTL activation? A practical guide for brands.",
+    title: "What Is a BTL Activation?",
     eyebrow: "BTL field guide / 01",
     description: "A BTL activation is a targeted brand experience that encourages a defined audience to participate, try a product or take an agreed action.",
     keyword: "what is BTL activation",

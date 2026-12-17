@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "btl-activations/society-activations",
-    title: "Society activations built around local communities.",
+    title: "Society & RWA Activations in Mumbai",
     eyebrow: "Society & RWA activations",
     description: "Connect with residents through thoughtful residential society and RWA brand experiences, planned with community and permission requirements in mind.",
     keyword: "society activation agency Mumbai",

@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "btl-activations/college-activations",
-    title: "College activations for a generation that participates.",
+    title: "College & Campus Activations",
     eyebrow: "College activations",
     description: "Reach campus audiences with relevant brand experiences, college fest partnerships and youth-focused sampling and engagement.",
     keyword: "college activation agency",

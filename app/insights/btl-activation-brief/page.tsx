@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "insights/btl-activation-brief",
-    title: "How to write a BTL activation brief.",
+    title: "How to Write a BTL Activation Brief",
     eyebrow: "BTL field guide / 04",
     description: "A useful BTL activation brief states the objective, audience, product, geography, timing, budget range, approvals and how success will be measured.",
     keyword: "BTL activation brief",

@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "btl-activations/roadshows",
-    title: "Roadshows and van campaigns that take the brand on the move.",
+    title: "Roadshows & Van Campaigns in Mumbai",
     eyebrow: "Roadshows & van campaigns",
     description: "Plan mobile brand experiences with routes, canter or van formats, local coordination and on-ground engagement.",
     keyword: "roadshow agency Mumbai",

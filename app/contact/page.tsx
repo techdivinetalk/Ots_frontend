@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "contact",
-    title: "Brief us on your brand.",
+    title: "Talk to Our Media Team",
     eyebrow: "Start a conversation",
     description: "Tell OTS Communications what you want your audience to see. Share a few details and start a conversation with our team.",
     keyword: "BTL agency contact Mumbai",
@@ -21,7 +21,7 @@ const page: SitePage = {
         },
     ],
     faqs: [
-        { question: "How do I contact OTS Communications?", answer: "Email james@otscommunications.com or use the enquiry form on the Contact page. The static form opens a prepared email draft for you to review and send." },
+        { question: "How do I contact OTS Communications?", answer: "Email james@otscommunications.com or submit the enquiry form on the Contact page." },
         { question: "How quickly does OTS respond to an enquiry?", answer: "The current OTS contact page says the team usually replies within one business day." },
         { question: "What should I include in an activation enquiry?", answer: "Share your objective, audience, proposed city or location, dates, scale, budget range and any permissions or reporting requirements that are already known." },
     ]

@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "privacy-terms",
-    title: "Privacy policy & terms of use.",
+    title: "Privacy Policy & Terms of Use",
     eyebrow: "The essentials",
     description: "Read the privacy information and terms for this OTS Communications website.",
     keyword: "OTS Communications privacy policy",
@@ -11,8 +11,8 @@ const page: SitePage = {
         {
             eyebrow: "Privacy policy",
             title: "Your information, handled with care.",
-            copy: "The enquiry form opens a message draft in your email application; it does not submit form data to a website database. Information you choose to email OTS may be used to respond to your enquiry. Do not include sensitive personal information in a general enquiry.",
-            items: ["The enquiry form does not store submissions in a website database.", "An email is sent only after you review and send the draft from your email application.", "You may contact james@otscommunications.com to ask about information you have emailed.", "If the website adds analytics or a hosted enquiry service, this privacy information should be updated before those tools are enabled."],
+            copy: "The enquiry form sends the details you submit to the OTS enquiry API so the team can respond. Do not include sensitive personal information in a general enquiry.",
+            items: ["The form sends your name, email, phone, optional company and message to the OTS API.", "OTS may use the details you submit to respond to your enquiry.", "You may contact james@otscommunications.com to ask about information you have submitted."],
         },
         {
             eyebrow: "Terms of use",

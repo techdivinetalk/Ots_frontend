@@ -17,13 +17,17 @@ type PageMetadataInput = {
   description: string;
   keyword: string;
   indexable?: boolean;
+  image?: {
+    url: string;
+    alt: string;
+  };
 };
 
 export function createPageMetadata(page: PageMetadataInput): Metadata {
-  const canonical = `/${page.path}/`;
-  const image = {
+  const canonical = page.path ? `/${page.path}/` : "/";
+  const image = page.image ?? {
     url: socialImage,
-    alt: "OTS Communications out-of-home brand activation display",
+    alt: "OTS Communications integrated media and brand activation campaign",
   };
   const isArticle = page.path.startsWith("insights/");
 

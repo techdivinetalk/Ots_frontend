@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "industries",
-    title: "Media and activations made for your industry.",
+    title: "Industries We Serve",
     eyebrow: "Industries we activate for",
     description: "Explore how OTS can help FMCG, automotive, BFSI, telecom, real estate and D2C brands reach people through integrated media and BTL activations.",
     keyword: "FMCG activation agency",

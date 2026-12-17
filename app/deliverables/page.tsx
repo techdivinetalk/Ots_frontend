@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "deliverables",
-    title: "From first brief to real-world delivery.",
+    title: "Media Campaign Planning & Delivery",
     eyebrow: "What we deliver",
     description: "A connected set of media and activation deliverables, built around clear briefs, dependable execution and measurable outcomes.",
     keyword: "BTL activation deliverables",

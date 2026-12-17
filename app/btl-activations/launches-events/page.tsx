@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "btl-activations/launches-events",
-    title: "Product launches and events people remember.",
+    title: "Product Launches & Brand Events",
     eyebrow: "Product launches & events",
     description: "Create a distinctive launch or brand event with experience design, production coordination and considered guest engagement.",
     keyword: "product launch event agency Mumbai",
