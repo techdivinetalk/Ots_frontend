@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { ContentPage, type SitePage } from "@/components/content-page";
+import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "about",
@@ -37,7 +37,7 @@ const page: SitePage = {
         {
             eyebrow: "Clients & recognition",
             title: "A portfolio built on real partnerships.",
-            copy: "The Portfolio page lists client names currently shown on the OTS website. Verified awards, dates and campaign-specific permissions can be added when OTS supplies and approves those details.",
+            copy: "OTS has partnered with brands across several categories. The portfolio shares client names, while campaign details are presented only when the work and client permissions allow.",
             cards: [
                 { title: "Client partnerships", copy: "Explore brands OTS has partnered with.", href: "/portfolio/" },
                 { title: "Campaign stories", copy: "Case studies require approved briefs, results, media and client permission.", href: "/portfolio/" },
@@ -50,20 +50,7 @@ const page: SitePage = {
     ]
 };
 
-export const metadata: Metadata = {
-  title: page.title,
-  description: page.description,
-  keywords: [page.keyword, "OTS Communications", "India"],
-  alternates: { canonical: "/about/" },
-  robots: page.indexable === false ? { index: false, follow: true } : undefined,
-  openGraph: {
-    title: page.title,
-    description: page.description,
-    url: "/about/",
-    siteName: "OTS Communications",
-    type: "website",
-  },
-};
+export const metadata = createPageMetadata(page);
 
 export default function Page() {
   return <ContentPage page={page} />;

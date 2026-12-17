@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EnquiryForm } from "@/components/enquiry-form";
+import { absoluteSiteUrl, organizationId, websiteId } from "@/lib/site-seo";
 
 type ContentSection = {
   eyebrow?: string;
@@ -48,66 +49,139 @@ function ContactDetails() {
   );
 }
 
+function PageSections({ page, isPortfolio }: { page: SitePage; isPortfolio: boolean }) {
+  return (
+    <div className="content-sections">
+      {page.sections.map((section, index) => (
+        <section className={`content-section${index % 2 === 1 ? " section-tinted" : ""}`} key={`${page.path}-${section.title}`}>
+          <div className="content-wrap content-section-inner">
+            <div className="section-number">{String(index + 1).padStart(2, "0")}</div>
+            <div className="content-section-main">
+              {section.eyebrow && <p className="eyebrow">{section.eyebrow}</p>}
+              <h2>{section.title}</h2>
+              <p className="section-copy">{section.copy}</p>
+              {section.items && (
+                <ul className="detail-list">
+                  {section.items.map((item) => <li key={item}><span aria-hidden="true">↗</span>{item}</li>)}
+                </ul>
+              )}
+              {section.cards && (
+                <div className={`content-card-grid${isPortfolio ? " portfolio-grid" : ""}`}>
+                  {section.cards.map((card, cardIndex) => {
+                    const content = (
+                      <>
+                        <span className="content-card-index">{String(cardIndex + 1).padStart(2, "0")}</span>
+                        {card.label && <span className="eyebrow">{card.label}</span>}
+                        <h3>{card.title}</h3>
+                        <p>{card.copy}</p>
+                        {card.href && <span className="content-card-arrow" aria-hidden="true">↗</span>}
+                      </>
+                    );
+
+                    return card.href ? (
+                      <Link className="content-card" href={card.href} key={card.title}>{content}</Link>
+                    ) : (
+                      <article className="content-card" key={card.title}>{content}</article>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 export function ContentPage({ page }: ContentPageProps) {
   const isContact = page.path === "contact";
   const isPortfolio = page.path === "portfolio";
   const faqs = page.faqs ?? [];
   const isService = page.path === "btl-activations" || page.path.startsWith("btl-activations/");
   const isArticle = page.path.startsWith("insights/");
+  const pageUrl = absoluteSiteUrl(`/${page.path}/`);
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": isContact ? "ContactPage" : isArticle ? "Article" : "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        name: page.title,
+        description: page.description,
+        url: pageUrl,
+        inLanguage: "en",
+        isPartOf: { "@id": websiteId },
+        about: { "@id": organizationId },
+        breadcrumb: { "@id": breadcrumbId },
+        ...(isArticle
+          ? {
+              headline: page.title,
+              publisher: { "@id": organizationId },
+              mainEntityOfPage: pageUrl,
+            }
+          : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: absoluteSiteUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: page.eyebrow,
+            item: pageUrl,
+          },
+        ],
+      },
+      ...(isService && page.indexable !== false
+        ? [
+            {
+              "@type": "Service",
+              "@id": `${pageUrl}#service`,
+              name: page.path === "btl-activations" ? "BTL brand activation services" : page.title,
+              serviceType: page.keyword,
+              description: page.description,
+              provider: { "@id": organizationId },
+              areaServed: [
+                { "@type": "City", name: "Mumbai" },
+                { "@type": "Country", name: "India" },
+              ],
+              url: pageUrl,
+            },
+          ]
+        : []),
+      ...(faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${pageUrl}#faq`,
+              mainEntity: faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: { "@type": "Answer", text: faq.answer },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": isContact ? "ContactPage" : isArticle ? "Article" : "WebPage",
-            name: page.title,
-            description: page.description,
-            url: `https://otscommunications.com/${page.path}/`,
-            ...(isArticle
-              ? {
-                  headline: page.title,
-                  publisher: { "@id": "https://otscommunications.com/#organization" },
-                  mainEntityOfPage: `https://otscommunications.com/${page.path}/`,
-                }
-              : {}),
-          }).replace(/</g, "\\u003c"),
-        }}
-      />
-      {isService && page.indexable !== false && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Service",
-              name: page.path === "btl-activations" ? "BTL brand activation services" : page.title,
-              serviceType: page.keyword,
-              description: page.description,
-              provider: { "@id": "https://otscommunications.com/#organization" },
-              url: `https://otscommunications.com/${page.path}/`,
-            }).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
-      )}
-      {faqs.length > 0 && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: faqs.map((faq) => ({
-                "@type": "Question",
-                name: faq.question,
-                acceptedAnswer: { "@type": "Answer", text: faq.answer },
-              })),
-            }).replace(/</g, "\\u003c"),
-          }}
-        />
-      )}
       <section className={`inner-hero${isPortfolio ? " portfolio-hero" : ""}`}>
         <div className="content-wrap inner-hero-inner">
           <div className="breadcrumbs"><Link href="/">Home</Link><span>/</span><span>{page.eyebrow}</span></div>
@@ -136,51 +210,15 @@ export function ContentPage({ page }: ContentPageProps) {
       )}
 
       {isContact ? (
-        <section className="contact-layout content-wrap">
-          <ContactDetails />
-          <EnquiryForm />
-        </section>
+        <>
+          <section className="contact-layout content-wrap">
+            <ContactDetails />
+            <EnquiryForm />
+          </section>
+          <PageSections page={page} isPortfolio={isPortfolio} />
+        </>
       ) : (
-        <div className="content-sections">
-          {page.sections.map((section, index) => (
-            <section className={`content-section${index % 2 === 1 ? " section-tinted" : ""}`} key={`${page.path}-${section.title}`}>
-              <div className="content-wrap content-section-inner">
-                <div className="section-number">{String(index + 1).padStart(2, "0")}</div>
-                <div className="content-section-main">
-                  {section.eyebrow && <p className="eyebrow">{section.eyebrow}</p>}
-                  <h2>{section.title}</h2>
-                  <p className="section-copy">{section.copy}</p>
-                  {section.items && (
-                    <ul className="detail-list">
-                      {section.items.map((item) => <li key={item}><span aria-hidden="true">↗</span>{item}</li>)}
-                    </ul>
-                  )}
-                  {section.cards && (
-                    <div className={`content-card-grid${isPortfolio ? " portfolio-grid" : ""}`}>
-                      {section.cards.map((card, cardIndex) => {
-                        const content = (
-                          <>
-                            <span className="content-card-index">{String(cardIndex + 1).padStart(2, "0")}</span>
-                            {card.label && <span className="eyebrow">{card.label}</span>}
-                            <h3>{card.title}</h3>
-                            <p>{card.copy}</p>
-                            {card.href && <span className="content-card-arrow" aria-hidden="true">↗</span>}
-                          </>
-                        );
-
-                        return card.href ? (
-                          <Link className="content-card" href={card.href} key={card.title}>{content}</Link>
-                        ) : (
-                          <article className="content-card" key={card.title}>{content}</article>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </section>
-          ))}
-        </div>
+        <PageSections page={page} isPortfolio={isPortfolio} />
       )}
 
       {faqs.length > 0 && (

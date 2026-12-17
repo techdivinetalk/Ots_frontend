@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { ContentPage, type SitePage } from "@/components/content-page";
+import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "contact",
@@ -9,9 +9,15 @@ const page: SitePage = {
     keyword: "BTL agency contact Mumbai",
     sections: [
         {
-            eyebrow: "Reach us directly",
-            title: "The right conversation starts with a brief.",
-            copy: "Tell us what you are planning, where you want to reach people and when you need to be in market. We usually reply within one business day.",
+            eyebrow: "Preparing a brief",
+            title: "A few details help us start in the right place.",
+            copy: "Share what the campaign needs to achieve and what is already decided. If some details are still open, say so; the first conversation can help identify what needs confirming.",
+            items: [
+                "Campaign objective, product and intended audience.",
+                "Target city, venue or neighbourhood, if known.",
+                "Preferred timing, duration and expected scale.",
+                "Budget range, permissions and reporting needs, if available.",
+            ],
         },
     ],
     faqs: [
@@ -21,20 +27,7 @@ const page: SitePage = {
     ]
 };
 
-export const metadata: Metadata = {
-  title: page.title,
-  description: page.description,
-  keywords: [page.keyword, "OTS Communications", "India"],
-  alternates: { canonical: "/contact/" },
-  robots: page.indexable === false ? { index: false, follow: true } : undefined,
-  openGraph: {
-    title: page.title,
-    description: page.description,
-    url: "/contact/",
-    siteName: "OTS Communications",
-    type: "website",
-  },
-};
+export const metadata = createPageMetadata(page);
 
 export default function Page() {
   return <ContentPage page={page} />;

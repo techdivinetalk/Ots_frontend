@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
+import { absoluteSiteUrl } from "@/lib/site-seo";
 
 export const dynamic = "force-static";
 
-const siteUrl = "https://otscommunications.com";
 const pagePaths = [
   "about",
   "services",
@@ -29,7 +29,7 @@ const pagePaths = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: `${siteUrl}/` },
-    ...pagePaths.map((path) => ({ url: `${siteUrl}/${path}/` })),
+    { url: absoluteSiteUrl("/") },
+    ...pagePaths.map((path) => ({ url: absoluteSiteUrl(`/${path}/`) })),
   ];
 }

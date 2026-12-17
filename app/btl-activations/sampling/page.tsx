@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { ContentPage, type SitePage } from "@/components/content-page";
+import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "btl-activations/sampling",
@@ -33,20 +33,7 @@ const page: SitePage = {
     ]
 };
 
-export const metadata: Metadata = {
-  title: page.title,
-  description: page.description,
-  keywords: [page.keyword, "OTS Communications", "India"],
-  alternates: { canonical: "/btl-activations/sampling/" },
-  robots: page.indexable === false ? { index: false, follow: true } : undefined,
-  openGraph: {
-    title: page.title,
-    description: page.description,
-    url: "/btl-activations/sampling/",
-    siteName: "OTS Communications",
-    type: "website",
-  },
-};
+export const metadata = createPageMetadata(page);
 
 export default function Page() {
   return <ContentPage page={page} />;

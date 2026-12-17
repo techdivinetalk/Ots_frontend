@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { ContentPage, type SitePage } from "@/components/content-page";
+import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "privacy-terms",
@@ -11,8 +11,8 @@ const page: SitePage = {
         {
             eyebrow: "Privacy policy",
             title: "Your information, handled with care.",
-            copy: "This preview is a static company website. Its enquiry form opens a message in your email application; it does not submit form data to a website database. Information you choose to email OTS may be used to respond to your enquiry. Do not include sensitive personal information in a general enquiry.",
-            items: ["The current static form does not store submissions on this website.", "Emails are sent only after you review and send the draft from your email application.", "You may contact james@otscommunications.com to ask about information you have emailed.", "OTS should approve a final privacy policy before adding analytics, tracking or a hosted enquiry service."],
+            copy: "The enquiry form opens a message draft in your email application; it does not submit form data to a website database. Information you choose to email OTS may be used to respond to your enquiry. Do not include sensitive personal information in a general enquiry.",
+            items: ["The enquiry form does not store submissions in a website database.", "An email is sent only after you review and send the draft from your email application.", "You may contact james@otscommunications.com to ask about information you have emailed.", "If the website adds analytics or a hosted enquiry service, this privacy information should be updated before those tools are enabled."],
         },
         {
             eyebrow: "Terms of use",
@@ -23,20 +23,7 @@ const page: SitePage = {
     ]
 };
 
-export const metadata: Metadata = {
-  title: page.title,
-  description: page.description,
-  keywords: [page.keyword, "OTS Communications", "India"],
-  alternates: { canonical: "/privacy-terms/" },
-  robots: page.indexable === false ? { index: false, follow: true } : undefined,
-  openGraph: {
-    title: page.title,
-    description: page.description,
-    url: "/privacy-terms/",
-    siteName: "OTS Communications",
-    type: "website",
-  },
-};
+export const metadata = createPageMetadata(page);
 
 export default function Page() {
   return <ContentPage page={page} />;

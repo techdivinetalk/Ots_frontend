@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { ContentPage, type SitePage } from "@/components/content-page";
+import { createPageMetadata } from "@/lib/site-seo";
 
 const page: SitePage = {
     path: "portfolio",
@@ -7,7 +7,7 @@ const page: SitePage = {
     eyebrow: "The portfolio",
     description: "A selection of brands OTS Communications has partnered with across integrated media and activation work.",
     keyword: "BTL activation case studies",
-    introNote: "Client names are listed for portfolio context. The first three BTL case studies need OTS-approved briefs, locations, photos or video, results and client permission before they can be published. No campaign results are invented here.",
+    introNote: "Explore brands OTS has partnered with across integrated media and activations. Campaign-specific stories are shared only when the work and client permissions allow.",
     sections: [
         {
             eyebrow: "Brands we've partnered",
@@ -34,25 +34,12 @@ const page: SitePage = {
         },
     ],
     faqs: [
-        { question: "Can I view OTS campaign case studies?", answer: "The page currently lists client brands. The first three BTL case studies require approved briefs, locations, photos or video, results and client permission before publication." },
-        { question: "Are client logos shown on this page?", answer: "This static version uses client names as text, not logos. Logo artwork should only be added after OTS confirms permission." },
+        { question: "Can I view OTS campaign case studies?", answer: "This page introduces client partnerships rather than publishing campaign-specific case studies. Campaign details can be shared where the work and client permissions allow." },
+        { question: "Are client logos shown on this page?", answer: "Client names are shown as text. Logos and campaign details should only be published with the relevant client permissions." },
     ]
 };
 
-export const metadata: Metadata = {
-  title: page.title,
-  description: page.description,
-  keywords: [page.keyword, "OTS Communications", "India"],
-  alternates: { canonical: "/portfolio/" },
-  robots: page.indexable === false ? { index: false, follow: true } : undefined,
-  openGraph: {
-    title: page.title,
-    description: page.description,
-    url: "/portfolio/",
-    siteName: "OTS Communications",
-    type: "website",
-  },
-};
+export const metadata = createPageMetadata(page);
 
 export default function Page() {
   return <ContentPage page={page} />;

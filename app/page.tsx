@@ -51,9 +51,46 @@ const clients = [
   "Sensodent K",
 ];
 
+const homeFaqs = [
+  {
+    question: "What does OTS Communications do?",
+    answer:
+      "OTS Communications plans integrated campaigns across ATL and OTT, out-of-home, BTL activations, retail and digital media.",
+  },
+  {
+    question: "Which BTL activation formats can OTS plan?",
+    answer:
+      "Formats include mall and retail activations, product sampling, society and campus programmes, rural outreach, roadshows, launches and events.",
+  },
+  {
+    question: "What should I include in an activation brief?",
+    answer:
+      "Share the campaign objective, audience, product or service, target locations, timing, expected scale and any known budget or reporting requirements.",
+  },
+  {
+    question: "Where does OTS Communications plan campaigns?",
+    answer:
+      "OTS is based in Mumbai and plans campaigns across India, subject to location availability and the confirmed campaign brief.",
+  },
+];
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: homeFaqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: { "@type": "Answer", text: faq.answer },
+            })),
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <section className="home-hero section-grid">
         <div className="hero-copy">
           <p className="eyebrow"><span className="eyebrow-dot" /> OTS Communications — Integrated Media</p>
@@ -193,6 +230,19 @@ export default function Home() {
               <div className={`client-name client-${index + 1}`} key={client}>{client}</div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="faq-section content-wrap">
+        <p className="eyebrow">Planning a campaign</p>
+        <h2>Common questions<span className="blue-period">.</span></h2>
+        <div className="faq-list">
+          {homeFaqs.map((faq) => (
+            <details className="faq-item" key={faq.question}>
+              <summary>{faq.question}<span aria-hidden="true">+</span></summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
         </div>
       </section>
 

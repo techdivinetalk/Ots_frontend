@@ -19,9 +19,11 @@ The Pune, Delhi NCR and Bengaluru city pages are built as drafts with `noindex` 
 
 ## SEO / GEO / AEO foundation
 
-- Each content page has a title, description, canonical URL and Open Graph metadata.
-- Organization and website JSON-LD are emitted site-wide; BTL pages include Service schema and visible FAQ answers with FAQPage schema.
-- Article pages include Article schema. `app/sitemap.ts` excludes pages marked `indexable: false`; `app/robots.ts` publishes the sitemap.
+- Each page has its own title, description, canonical URL, Open Graph image and Twitter card metadata. The canonical domain defaults to `https://otscommunications.com`; set `NEXT_PUBLIC_SITE_URL` to the production canonical origin in the Cloudflare build environment if it differs.
+- Organization, website and homepage entities are emitted as JSON-LD. Content pages include WebPage and breadcrumb data; activation pages include Service data, and insight articles include Article data.
+- FAQs are visible page content and are also represented in FAQPage JSON-LD. Structured data follows the visible page content; rich-result display is controlled by search engines and is not guaranteed.
+- `app/sitemap.ts` lists indexable pages only; draft city pages and the legacy Elementor page use `noindex` and are excluded. `app/robots.ts` allows crawling and publishes the sitemap.
+- Generative search visibility uses the same foundations: accessible, useful, accurate content, clear page structure and crawlable links. No special GEO/AEO file or markup guarantees inclusion.
 - Cloudflare Pages reads `public/_redirects` from the exported `out/` directory to permanently redirect legacy `/about-us/`, `/contact-us/` and `/home/` URLs to their canonical pages.
 
 ## Before production
