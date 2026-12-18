@@ -24,6 +24,7 @@ export function SiteFooter() {
               <Link href="/portfolio/">Portfolio</Link>
               <Link href="/industries/">Industries</Link>
               <Link href="/insights/">Insights</Link>
+              <Link href="/blog/">Blog</Link>
             </div>
             <div className="footer-column">
               <span className="footer-column-title">BTL activations</span>
@@ -42,7 +43,6 @@ export function SiteFooter() {
         <div className="footer-column">
           <p className="eyebrow">Get in touch</p>
           <Link href="/contact/">Start a conversation ↗</Link>
-          <Link href="/sitemap/">Page index</Link>
           <Link href="/privacy-terms/">Privacy &amp; terms</Link>
         </div>
       </div>

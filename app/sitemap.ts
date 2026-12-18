@@ -26,6 +26,11 @@ const pagePaths = [
   "insights/btl-vs-atl",
   "insights/measuring-btl-activation",
   "insights/btl-activation-brief",
+  "blog",
+  "blog/planning-a-btl-activation",
+  "blog/choosing-the-right-btl-format",
+  "blog/btl-campaign-measurement",
+  "blog/writing-a-better-activation-brief",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

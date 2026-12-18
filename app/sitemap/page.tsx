@@ -32,6 +32,14 @@ const insightPages = [
   { title: "BTL activation brief", href: "/insights/btl-activation-brief/" },
 ];
 
+const blogPages = [
+  { title: "Blog", href: "/blog/" },
+  { title: "Planning a BTL activation", href: "/blog/planning-a-btl-activation/" },
+  { title: "Choosing the right BTL format", href: "/blog/choosing-the-right-btl-format/" },
+  { title: "BTL campaign measurement", href: "/blog/btl-campaign-measurement/" },
+  { title: "Writing a better activation brief", href: "/blog/writing-a-better-activation-brief/" },
+];
+
 export const metadata = createPageMetadata({
   path: "sitemap",
   title: "Page index",
@@ -61,7 +69,7 @@ export default function Page() {
                 isPartOf: { "@id": websiteId },
                 about: { "@id": organizationId },
                 breadcrumb: { "@id": breadcrumbId },
-                hasPart: [...mainPages, ...activationPages, ...insightPages].map((item) => ({
+                hasPart: [...mainPages, ...activationPages, ...insightPages, ...blogPages].map((item) => ({
                   "@type": "WebPage",
                   name: item.title,
                   url: absoluteSiteUrl(item.href),
@@ -95,6 +103,7 @@ export default function Page() {
           { title: "Main pages", items: mainPages },
           { title: "Activation pages", items: activationPages },
           { title: "Insights", items: insightPages },
+          { title: "Blog", items: blogPages },
         ].map((group, groupIndex) => (
           <div className="sitemap-group" key={group.title}>
             <div className="sitemap-group-heading">

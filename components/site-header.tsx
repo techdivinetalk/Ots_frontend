@@ -10,6 +10,7 @@ const navigation = [
   { label: "Deliverables", href: "/deliverables/" },
   { label: "BTL activations", href: "/btl-activations/" },
   { label: "Portfolio", href: "/portfolio/" },
+  { label: "Blog", href: "/blog/" },
   { label: "Contact", href: "/contact/" },
 ];
 
