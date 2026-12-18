@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ApiSettings } from "@/components/api-directory";
+import { ApiPolicyLinks, ApiSettings } from "@/components/api-directory";
 
 export function SiteFooter() {
   return (
@@ -43,7 +43,8 @@ export function SiteFooter() {
         <div className="footer-column">
           <p className="eyebrow">Get in touch</p>
           <Link href="/contact/">Start a conversation ↗</Link>
-          <Link href="/privacy-terms/">Privacy &amp; terms</Link>
+          <span className="footer-column-title">Policies</span>
+          <ApiPolicyLinks />
         </div>
       </div>
       <div className="footer-bottom content-wrap">

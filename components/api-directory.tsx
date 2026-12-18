@@ -4,27 +4,17 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { getApiData } from "@/lib/ots-api";
+import {
+  fallbackServices,
+  fallbackTeam,
+  type ApiPerson,
+  type ApiService,
+  type ApiTeam,
+  type ApiTool,
+} from "@/lib/api-fallbacks";
 
 type Client = { name: string; logo: string | null };
-type Service = {
-  title: string;
-  slug: string;
-  short_description: string;
-  description: string;
-  tags: string[];
-};
-type Tool = { label: string; name: string; description: string };
-type Person = {
-  name: string;
-  position: string;
-  photo: string | null;
-  linkedin_url: string | null;
-  bio: string | null;
-  experience_years: number | null;
-};
-type Team = { founder: Person | null; members: Person[] };
 type Policy = { title: string; slug: string };
-type PolicyDetails = Policy & { content: string; updated_at: string };
 
 type DirectoryKind = "clients" | "services" | "tools" | "team" | "policies";
 
@@ -41,57 +31,14 @@ function ApiStatus({ error }: { error: string | null }) {
   return <p className="api-status" role="status">This information is temporarily unavailable.</p>;
 }
 
-const fallbackPhotos: Record<string, string> = {
-  "James Varghese": "/james-varghese.jpg",
-  "Sushma Jhaveri": "/sushma-jhaveri.jpg",
-  "Shweta Dudeja": "/shweta-dudeja.jpg",
-  "Mario Gabriel": "/mario-gabriel.jpg",
-  "Simran Bharti": "/simran-bharti.jpg",
-  "Austin Varghese": "/austin-varghese.jpg",
-  "Nibin B": "/nibin-b.jpg",
-  "Paras Shah": "/paras-shah.jpg",
-};
-
 function usableApiText(value: string | null | undefined) {
   if (!value) return null;
   const text = value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-  return /^todo$/i.test(text) ? null : text;
+  return text || null;
 }
 
-const fallbackServiceCopy: Record<string, { short_description: string; description: string }> = {
-  "atl-ott": {
-    short_description: "Television, print, radio and OTT planned around real reach, frequency and audience attention.",
-    description: "Campaign formats include FCT and non-FCT, sponsorships, in-show integrations and across 60-plus channels and genres.",
-  },
-  "btl-activations": {
-    short_description: "Experiential, mall, RWA, school and college activations, on-ground events, MICE, rural campaigns and trade marketing.",
-    description: "Brand experiences designed around participation, approved locations, field teams and measurable campaign outcomes.",
-  },
-  ooh: {
-    short_description: "Billboards, transit and ambient media placed where attention is focused and valuable.",
-    description: "Out-of-home formats planned around location, audience movement, visibility and campaign reach.",
-  },
-  "visual-merchandising": {
-    short_description: "Storefront and in-store branding that makes the last metres before purchase work harder.",
-    description: "Consistent retail visibility from storefront to point of sale.",
-  },
-  digital: {
-    short_description: "Performance, brand and hyper-local campaigns planned to work with the wider media mix.",
-    description: "Digital formats coordinated with ATL, OOH and BTL activity around the campaign objective.",
-  },
-};
-
-const fallbackToolCopy: Record<string, string> = {
-  "BARC Data": "Television audience measurement for media planning.",
-  "IRS Data": "Readership data to help guide campaign investment.",
-  DOOHIT: "Ad-tech for out-of-home and digital out-of-home campaigns.",
-  Roadstar: "Out-of-home reach and frequency planning.",
-  Valudate: "Independent campaign monitoring and delivery checks.",
-  "Time Monitoring": "Out-of-home advertising and competitive intelligence.",
-};
-
-function PersonCard({ person }: { person: Person }) {
-  const photo = person.photo ?? fallbackPhotos[person.name] ?? null;
+function PersonCard({ person }: { person: ApiPerson }) {
+  const photo = person.photo;
   const bio = usableApiText(person.bio);
   return (
     <article className="content-card" key={person.name}>
@@ -105,40 +52,53 @@ function PersonCard({ person }: { person: Person }) {
   );
 }
 
-export function ApiDirectory({ kind, embedded = false }: { kind: DirectoryKind; embedded?: boolean }) {
+export function ApiDirectory({
+  kind,
+  embedded = false,
+  showHeading = true,
+  serviceSlug,
+}: {
+  kind: DirectoryKind;
+  embedded?: boolean;
+  showHeading?: boolean;
+  serviceSlug?: string;
+}) {
   const [data, setData] = useState<unknown>(null);
   const [error, setError] = useState<string | null>(null);
-  const [selectedPolicy, setSelectedPolicy] = useState<PolicyDetails | null>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     let active = true;
     const path = kind === "policies" ? "policies" : kind;
     getApiData<unknown>(path)
-      .then((result) => { if (active) setData(result); })
+      .then((result) => {
+        if (active) {
+          setData(result);
+          setIsLoaded(true);
+        }
+      })
       .catch(() => { if (active) setError("unavailable"); });
     return () => { active = false; };
   }, [kind]);
 
-  async function openPolicy(policy: Policy) {
-    try {
-      const details = await getApiData<PolicyDetails>(`policies/${encodeURIComponent(policy.slug)}`);
-      setSelectedPolicy(details);
-    } catch {
-      setError("unavailable");
-    }
-  }
-
   const rows = Array.isArray(data) ? data as unknown[] : [];
-  const team = data && !Array.isArray(data) ? data as Team : null;
+  const apiTeam = kind === "team" && data && !Array.isArray(data) ? data as ApiTeam : null;
+  const team = apiTeam ?? (error ? fallbackTeam : null);
+  const serviceRows = Array.isArray(data) ? rows as ApiService[] : !isLoaded || error ? fallbackServices : [];
+  const services = serviceSlug ? serviceRows.filter((service) => service.slug === serviceSlug) : serviceRows;
 
   const Wrapper = embedded ? "div" : "section";
 
   return (
-    <Wrapper className={`api-directory content-wrap${embedded ? " api-directory-embedded" : ""}`} aria-labelledby={`api-${kind}-heading`}>
+    <Wrapper
+      className={`api-directory content-wrap${embedded ? " api-directory-embedded" : ""}`}
+      aria-labelledby={showHeading ? `api-${kind}-heading` : undefined}
+      aria-label={showHeading ? undefined : heading[kind]}
+    >
       <p className="eyebrow">Live data</p>
-      <h2 id={`api-${kind}-heading`}>{heading[kind]}</h2>
+      {showHeading && <h2 id={`api-${kind}-heading`}>{heading[kind]}</h2>}
       <ApiStatus error={error} />
-      {!data && !error && <p aria-live="polite">Loading…</p>}
+      {!isLoaded && !error && <p aria-live="polite">Loading…</p>}
       {kind === "clients" && rows.length > 0 && (
         <div className="content-card-grid portfolio-grid">
           {(rows as Client[]).map((client) => <article className="content-card" key={client.name}>
@@ -147,54 +107,56 @@ export function ApiDirectory({ kind, embedded = false }: { kind: DirectoryKind; 
           </article>)}
         </div>
       )}
-      {kind === "services" && rows.length > 0 && (
+      {kind === "services" && services.length > 0 && (
         <div className="content-card-grid">
-          {(rows as Service[]).map((service) => {
-            const fallback = fallbackServiceCopy[service.slug];
-            const shortDescription = usableApiText(service.short_description) ?? fallback?.short_description;
-            const description = usableApiText(service.description) ?? fallback?.description;
-            return (
-              <article className="content-card" key={service.slug}>
-                <h3>{service.title}</h3>
-                {shortDescription && <p>{shortDescription}</p>}
-                {description && <p>{description}</p>}
-                {service.tags?.length > 0 && <ul className="detail-list">{service.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>}
-              </article>
-            );
-          })}
+          {services.map((service) => (
+            <article className="content-card" key={service.slug}>
+              <h3>{service.title}</h3>
+              {/* {service.short_description && <p>{service.short_description}</p>} */}
+              {service.description && <p>{service.description}</p>}
+              {service.tags?.length > 0 && <ul className="service-tag-list">{service.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>}
+            </article>
+          ))}
         </div>
+      )}
+      {kind === "services" && serviceSlug && Boolean(data) && services.length === 0 && rows.length > 0 && (
+        <p>No data found.</p>
       )}
       {kind === "tools" && rows.length > 0 && (
         <div className="content-card-grid">
-          {(rows as Tool[]).map((tool) => {
-            const description = usableApiText(tool.description) ?? fallbackToolCopy[tool.name];
-            return (
-              <article className="content-card" key={`${tool.label}-${tool.name}`}>
-                <p className="eyebrow">{tool.label}</p><h3>{tool.name}</h3>
-                {description && <p>{description}</p>}
-              </article>
-            );
-          })}
+          {(rows as ApiTool[]).map((tool) => (
+            <article className="content-card" key={`${tool.label}-${tool.name}`}>
+              <p className="eyebrow">{tool.label}</p><h3>{tool.name}</h3>
+              <p>{tool.description}</p>
+            </article>
+          ))}
         </div>
       )}
       {kind === "team" && team && (
         <div className="content-card-grid">
           {team.founder && <PersonCard person={team.founder} />}
           {team.members?.map((person) => <PersonCard person={person} key={person.name} />)}
-          {!team.founder && team.members?.length === 0 && <p>The API returned no team records.</p>}
         </div>
       )}
       {kind === "policies" && rows.length > 0 && (
         <div className="api-policy-list">
-          {(rows as Policy[]).map((policy) => <button className="button button-dark" type="button" key={policy.slug} onClick={() => void openPolicy(policy)}>{policy.title}</button>)}
-          {selectedPolicy && <article className="api-policy-content" aria-live="polite">
-            <h3>{selectedPolicy.title}</h3>
-            <div>{selectedPolicy.content.replace(/<\/(p|li|h[1-6]|div)>/gi, "\n\n").replace(/<br\s*\/?\s*>/gi, "\n").replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")}</div>
-            <small>Updated {new Date(selectedPolicy.updated_at).toLocaleDateString()}</small>
-          </article>}
+          {(rows as Policy[]).map((policy) => (
+            <Link
+              className="button button-dark"
+              href={`/privacy-terms/${encodeURIComponent(policy.slug)}/`}
+              key={policy.slug}
+            >
+              {policy.title}
+            </Link>
+          ))}
         </div>
       )}
-      {Boolean(data) && rows.length === 0 && !team && <p>The API returned no {kind} records.</p>}
+      {isLoaded && !error && kind === "team" && (!team || (!team.founder && !team.members?.length)) && (
+        <p className="api-status" role="status">No data found.</p>
+      )}
+      {isLoaded && !error && kind !== "team" && rows.length === 0 && (
+        <p className="api-status" role="status">No data found.</p>
+      )}
     </Wrapper>
   );
 }
@@ -205,8 +167,8 @@ export function ApiClientGrid({ fallbackNames }: { fallbackNames: string[] }) {
 
   useEffect(() => {
     let active = true;
-    getApiData<Client[]>("clients")
-      .then((result) => { if (active) setClients(result); })
+    getApiData<Client[] | null>("clients")
+      .then((result) => { if (active) setClients(result ?? []); })
       .catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, []);
@@ -222,30 +184,29 @@ export function ApiClientGrid({ fallbackNames }: { fallbackNames: string[] }) {
         ))}
       </div>
       {failed && <p className="api-status" role="status">Live client data is unavailable. Showing the saved client list.</p>}
-      {clients?.length === 0 && <p className="api-status" role="status">The API returned no client records.</p>}
+      {clients?.length === 0 && <p className="api-status" role="status">No data found.</p>}
     </div>
   );
 }
 
 export function ApiHomeServices({ fallback }: { fallback: { number: string; title: string; detail: string; href: string }[] }) {
-  const [services, setServices] = useState<Service[] | null>(null);
+  const [services, setServices] = useState<ApiService[] | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
-    getApiData<Service[]>("services")
-      .then((result) => { if (active) setServices(result); })
+    getApiData<ApiService[] | null>("services")
+      .then((result) => { if (active) setServices(result ?? []); })
       .catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, []);
 
   const rows = services
     ? services.map((service, index) => {
-        const fallbackCopy = fallbackServiceCopy[service.slug];
         return {
           number: String(index + 1).padStart(2, "0"),
           title: service.title,
-          detail: usableApiText(service.short_description) ?? usableApiText(service.description) ?? fallbackCopy?.short_description ?? fallback[index]?.detail ?? "",
+          detail: service.short_description,
           href: service.slug === "btl-activations" ? "/btl-activations/" : "/services/",
         };
       })
@@ -255,7 +216,7 @@ export function ApiHomeServices({ fallback }: { fallback: { number: string; titl
     <>
       {failed && <p className="api-status" role="status">Live services are unavailable. Showing the saved service list.</p>}
       {services?.length === 0 ? (
-        <p className="api-status" role="status">The API returned no services.</p>
+        <p className="api-status" role="status">No data found.</p>
       ) : (
         <div className="service-list">{rows.map((service) => (
           <Link className="service-row" href={service.href} key={`${service.number}-${service.title}`}>
@@ -270,29 +231,24 @@ export function ApiHomeServices({ fallback }: { fallback: { number: string; titl
   );
 }
 
-export function ApiHomeTools({ fallback }: { fallback: Tool[] }) {
-  const [tools, setTools] = useState<Tool[] | null>(null);
+export function ApiHomeTools({ fallback }: { fallback: ApiTool[] }) {
+  const [tools, setTools] = useState<ApiTool[] | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
-    getApiData<Tool[]>("tools")
-      .then((result) => { if (active) setTools(result); })
+    getApiData<ApiTool[] | null>("tools")
+      .then((result) => { if (active) setTools(result ?? []); })
       .catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, []);
 
-  const rows = tools
-    ? tools.map((tool) => ({
-        ...tool,
-        description: usableApiText(tool.description) ?? fallbackToolCopy[tool.name] ?? fallback.find((item) => item.name === tool.name)?.description ?? "",
-      }))
-    : fallback;
+  const rows = tools ?? fallback;
   return (
     <>
       {failed && <p className="api-status" role="status">Live tools are unavailable. Showing the saved tools list.</p>}
       {tools?.length === 0 ? (
-        <p className="api-status" role="status">The API returned no tools.</p>
+        <p className="api-status" role="status">No data found.</p>
       ) : (
         <div className="tool-grid">{rows.map((tool) => (
           <article className="tool-card" key={`${tool.label}-${tool.name}`}>
@@ -307,43 +263,96 @@ export function ApiHomeTools({ fallback }: { fallback: Tool[] }) {
   );
 }
 
-export function ApiSettings({ variant = "footer" }: { variant?: "footer" | "contact" }) {
-  const [settings, setSettings] = useState<{
+export function ApiSettings({ variant = "footer" }: { variant?: "footer" | "contact" | "contact-link" }) {
+  type Settings = {
     company_name: string;
     email: string;
     tagline: string;
     linkedin_url: string | null;
     instagram_url: string | null;
-  } | null>(null);
+  };
+  const [settings, setSettings] = useState<Settings | null>(null);
   const [failed, setFailed] = useState(false);
+  const [noData, setNoData] = useState(false);
 
   useEffect(() => {
     let active = true;
-    getApiData<typeof settings>("settings")
-      .then((result) => { if (active && result) setSettings(result); })
+    getApiData<Settings | null>("settings")
+      .then((result) => {
+        if (!active) return;
+        if (result && Object.values(result).some(Boolean)) setSettings(result);
+        else setNoData(true);
+      })
       .catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, []);
 
+  const email = settings?.email ?? (noData ? null : "james@otscommunications.com");
+
+  if (variant === "contact-link") {
+    return (
+      <>
+        {email && <a className="button button-dark" href={`mailto:${email}`}>Email OTS <span aria-hidden="true">↗</span></a>}
+        {noData && <p className="api-status" role="status">No data found.</p>}
+        {failed && <p className="api-status" role="status">Live contact details are unavailable. Showing saved contact details.</p>}
+      </>
+    );
+  }
+
   return variant === "contact" ? (
     <>
-      <div className="api-contact-settings">
-        <div className="contact-detail"><span>Email</span><a href={`mailto:${settings?.email ?? "james@otscommunications.com"}`}>{settings?.email ?? "james@otscommunications.com"}</a></div>
+      {!noData && <div className="api-contact-settings">
+        <div className="contact-detail"><span>Email</span>{email ? <a href={`mailto:${email}`}>{email}</a> : <p>No data found.</p>}</div>
         <div className="contact-detail"><span>Company</span><p>{settings?.company_name ?? "OTS Communications (I) Pvt Ltd"}</p></div>
-      </div>
+      </div>}
+      {noData && <p className="api-status" role="status">No data found.</p>}
       {failed && <p className="api-status" role="status">Live contact details are unavailable. Showing saved contact details.</p>}
     </>
   ) : (
     <>
-      <div className="api-footer-settings">
+      {!noData && <div className="api-footer-settings">
         <p>{settings?.company_name ?? "OTS Communications (I) Pvt Ltd"} — {settings?.tagline ?? "Integrated media, planned and delivered."}</p>
-        <a href={`mailto:${settings?.email ?? "james@otscommunications.com"}`}>{settings?.email ?? "james@otscommunications.com"}</a>
+        {email && <a href={`mailto:${email}`}>{email}</a>}
         {(settings?.linkedin_url || settings?.instagram_url) && <div className="api-footer-socials">
           {settings.linkedin_url && <a href={settings.linkedin_url} target="_blank" rel="noreferrer">LinkedIn ↗</a>}
           {settings.instagram_url && <a href={settings.instagram_url} target="_blank" rel="noreferrer">Instagram ↗</a>}
         </div>}
-      </div>
+      </div>}
+      {noData && <p className="api-status" role="status">No data found.</p>}
       {failed && <p className="api-status" role="status">Live contact details are unavailable. Showing saved contact details.</p>}
+    </>
+  );
+}
+
+export function ApiPolicyLinks() {
+  const [policies, setPolicies] = useState<Policy[] | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    getApiData<Policy[] | null>("policies")
+      .then((result) => { if (active) setPolicies(result ?? []); })
+      .catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, []);
+
+  if (failed) {
+    return <p className="api-status" role="status">Policies are temporarily unavailable.</p>;
+  }
+  if (policies === null) {
+    return <p aria-live="polite">Loading policies…</p>;
+  }
+  if (policies.length === 0) {
+    return <p className="api-status" role="status">No data found.</p>;
+  }
+
+  return (
+    <>
+      {policies.map((policy) => (
+        <Link href={`/privacy-terms/${encodeURIComponent(policy.slug)}/`} key={policy.slug}>
+          {policy.title}
+        </Link>
+      ))}
     </>
   );
 }

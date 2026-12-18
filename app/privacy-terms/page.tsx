@@ -12,7 +12,7 @@ const page: SitePage = {
             eyebrow: "Privacy policy",
             title: "Your information, handled with care.",
             copy: "The enquiry form sends the details you submit to the OTS enquiry API so the team can respond. Do not include sensitive personal information in a general enquiry.",
-            items: ["The form sends your name, email, phone, optional company and message to the OTS API.", "OTS may use the details you submit to respond to your enquiry.", "You may contact james@otscommunications.com to ask about information you have submitted."],
+            items: ["The form sends your name, email, phone, optional company and message to the OTS API.", "OTS may use the details you submit to respond to your enquiry.", "Use the contact details listed on this site to ask about information you have submitted."],
         },
         {
             eyebrow: "Terms of use",

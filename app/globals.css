@@ -175,6 +175,21 @@ textarea {
   transition: color 160ms ease;
 }
 
+.desktop-nav a[aria-current="page"] {
+  position: relative;
+  color: var(--blue);
+}
+
+.desktop-nav a[aria-current="page"]::after {
+  position: absolute;
+  right: 0;
+  bottom: -10px;
+  left: 0;
+  height: 2px;
+  background: var(--blue);
+  content: "";
+}
+
 .desktop-nav a:hover,
 .footer-column a:hover {
   color: var(--blue);
@@ -1256,6 +1271,35 @@ a.content-card:hover {
 .api-policy-content h3 { margin-top: 0; }
 .api-policy-content small { display: block; margin-top: 20px; color: var(--muted); }
 .api-directory .detail-list { margin-bottom: 0; }
+.service-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.service-tag-list li {
+  display: inline-flex;
+  min-height: 32px;
+  padding: 7px 12px;
+  border: 1px solid rgba(40, 96, 168, 0.28);
+  border-radius: 999px;
+  background: rgba(40, 96, 168, 0.07);
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.service-tag-list li::before {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue);
+  content: "";
+  flex: 0 0 auto;
+}
 .api-directory-embedded { width: 100%; max-width: none; padding: 24px 0 0; border-top: 0; }
 .api-directory-embedded > h2 { font-size: clamp(24px, 3vw, 36px); }
 .api-directory-embedded .content-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1787,6 +1831,12 @@ a.content-card:hover {
     border-bottom: 1px solid var(--line);
     font-size: 14px;
     font-weight: 700;
+  }
+
+  .mobile-menu nav a[aria-current="page"] {
+    padding-left: 10px;
+    border-left: 2px solid var(--blue);
+    color: var(--blue);
   }
 }
 
@@ -2541,6 +2591,7 @@ a.content-card:hover {
 .about-role { margin: 0 0 28px; font-size: 14px; font-weight: 600; }
 .about-founder-bio { max-width: 780px; }
 .about-founder-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: clamp(28px, 5vw, 64px); }
+.about-founder-layout-no-photo { grid-template-columns: minmax(0, 1fr); }
 .about-founder-bio p, .about-expertise-copy p, .about-bench-intro { max-width: 780px; margin: 0 0 18px; font-size: 16px; line-height: 1.75; }
 .about-founder-photo { width: 100%; height: auto; object-fit: cover; object-position: center top; }
 .about-team-grid { display: grid; margin-top: 42px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); grid-template-columns: repeat(3, minmax(0, 1fr)); }

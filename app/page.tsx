@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ApiClientGrid, ApiHomeServices, ApiHomeTools } from "@/components/api-directory";
+import { fallbackClientNames, fallbackHomeServices, fallbackTools } from "@/lib/api-fallbacks";
 import { createPageMetadata } from "@/lib/site-seo";
 
 export const metadata = createPageMetadata({
@@ -9,56 +10,6 @@ export const metadata = createPageMetadata({
   description: "OTS Communications plans BTL activations and integrated media campaigns across Mumbai and India, from audience strategy to on-ground execution.",
   keyword: "BTL activation agency Mumbai",
 });
-
-const services = [
-  {
-    number: "01",
-    title: "BTL activations",
-    detail:
-      "Experiential, mall, RWA, school and college activations, on-ground events, MICE, rural yatras and trade marketing.",
-    href: "/btl-activations/",
-  },
-  {
-    number: "02",
-    title: "ATL / OTT",
-    detail:
-      "Television, print, radio and OTT planned around real reach, frequency and meaningful audience attention.",
-    href: "/services/",
-  },
-  {
-    number: "03",
-    title: "Out of home",
-    detail:
-      "Billboards, transit and ambient media placed where attention is unavoidable.",
-    href: "/services/",
-  },
-  {
-    number: "04",
-    title: "Retail & digital",
-    detail:
-      "In-store visibility and digital campaigns that work with the wider media mix.",
-    href: "/services/",
-  },
-];
-
-const clients = [
-  "Toshiba",
-  "Carrier",
-  "Emami",
-  "Zomato",
-  "Linen Club",
-  "K-Fintech",
-  "MG Motors",
-  "Apar Industries",
-  "Cinépolis",
-  "Purple",
-  "KL Nirmal",
-  "SS Mobile",
-  "PhysicsWallah",
-  "Mamaearth",
-  "Varni",
-  "Sensodent K",
-];
 
 const homeFaqs = [
   {
@@ -174,7 +125,7 @@ export default function Home() {
             </div>
             <p className="section-aside">One connected media plan.<br />Made to move people.</p>
           </div>
-          <ApiHomeServices fallback={services} />
+          <ApiHomeServices fallback={fallbackHomeServices} />
           <Link className="text-link" href="/services/">See all services <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
@@ -199,14 +150,7 @@ export default function Home() {
             Data to plan it. Technology to prove it.<br />People to make it happen.
           </p>
         </div>
-        <ApiHomeTools fallback={[
-  { label: "Measure", name: "BARC Data", description: "Television audience measurement for media planning." },
-  { label: "Readership", name: "IRS Data", description: "Readership data to help guide campaign investment." },
-  { label: "Ad-tech", name: "DOOHIT", description: "Ad-tech for out-of-home and digital out-of-home campaigns." },
-  { label: "Plan", name: "Roadstar", description: "Out-of-home reach and frequency planning." },
-  { label: "Verify", name: "Valudate", description: "Independent campaign monitoring and delivery checks." },
-  { label: "Track", name: "Time Monitoring", description: "Out-of-home advertising and competitive intelligence." },
-]} />
+        <ApiHomeTools fallback={fallbackTools} />
       </section>
 
       <section className="client-section">
@@ -216,7 +160,7 @@ export default function Home() {
             <h2>Brands we&apos;ve<br /><span>partnered with.</span></h2>
             <Link className="text-link" href="/portfolio/">Explore our portfolio <span aria-hidden="true">↗</span></Link>
           </div>
-          <ApiClientGrid fallbackNames={clients} />
+          <ApiClientGrid fallbackNames={fallbackClientNames} />
         </div>
       </section>
 

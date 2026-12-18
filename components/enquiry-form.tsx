@@ -80,7 +80,7 @@ export function EnquiryForm() {
         }
       } catch (error) {
         const detail = error instanceof Error ? error.message : "Unknown error";
-        const report = `We could not reach the enquiry API. Please try again or email james@otscommunications.com. (${detail})`;
+        const report = `We could not reach the enquiry API. Please try again or use the contact details on this site. (${detail})`;
         setStatus(report);
         await showEnquiryAlert("Enquiry not sent", report, "error");
         return;

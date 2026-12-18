@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useRef } from "react";
 
 const navigation = [
@@ -28,8 +29,25 @@ const mobileNavigation = [
   { label: "Product launches & events", href: "/btl-activations/launches-events/" },
 ];
 
+function normalizePath(path: string) {
+  return path.replace(/\/+$/, "") || "/";
+}
+
+function activeHref(pathname: string, items: typeof navigation) {
+  const currentPath = normalizePath(pathname);
+  return items
+    .filter((item) => {
+      const targetPath = normalizePath(item.href);
+      return currentPath === targetPath || (targetPath !== "/" && currentPath.startsWith(`${targetPath}/`));
+    })
+    .sort((left, right) => normalizePath(right.href).length - normalizePath(left.href).length)[0]?.href;
+}
+
 export function SiteHeader() {
   const mobileMenuRef = useRef<HTMLDetailsElement>(null);
+  const pathname = usePathname();
+  const activeNavigationHref = activeHref(pathname, navigation);
+  const activeMobileNavigationHref = activeHref(pathname, mobileNavigation);
 
   function closeMobileMenu() {
     if (mobileMenuRef.current) {
@@ -45,13 +63,31 @@ export function SiteHeader() {
           <span className="brand-wordmark">OTS<small>COMMUNICATIONS</small></span>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.map((item) => <Link href={item.href} key={item.href} onClick={closeMobileMenu}>{item.label}</Link>)}
+          {navigation.map((item) => (
+            <Link
+              href={item.href}
+              key={item.href}
+              onClick={closeMobileMenu}
+              aria-current={item.href === activeNavigationHref ? "page" : undefined}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
         <Link className="header-cta" href="/contact/" onClick={closeMobileMenu}>Brief us </Link>
         <details className="mobile-menu" ref={mobileMenuRef}>
           <summary aria-label="Toggle navigation menu"><span /><span /></summary>
           <nav aria-label="Mobile navigation">
-            {mobileNavigation.map((item) => <Link href={item.href} key={item.href} onClick={closeMobileMenu}>{item.label}</Link>)}
+            {mobileNavigation.map((item) => (
+              <Link
+                href={item.href}
+                key={item.href}
+                onClick={closeMobileMenu}
+                aria-current={item.href === activeMobileNavigationHref ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
             <Link href="/contact/" onClick={closeMobileMenu}>Brief us </Link>
           </nav>
         </details>

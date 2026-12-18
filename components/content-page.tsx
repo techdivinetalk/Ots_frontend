@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EnquiryForm } from "@/components/enquiry-form";
-import { ApiDirectory, ApiSettings } from "@/components/api-directory";
+import { ApiClientGrid, ApiDirectory, ApiHomeTools, ApiSettings } from "@/components/api-directory";
+import { fallbackClientNames, fallbackTools } from "@/lib/api-fallbacks";
 import { absoluteSiteUrl, organizationId, websiteId } from "@/lib/site-seo";
 
 type ContentSection = {
@@ -34,10 +35,6 @@ function ContactDetails() {
       <p className="eyebrow">Reach us directly</p>
       <h2>Let&apos;s make something people remember.</h2>
       <ApiSettings variant="contact" />
-      <div className="contact-detail">
-        <span>Founder &amp; CEO</span>
-        <p>James Varghese</p>
-      </div>
       <ApiDirectory kind="team" embedded />
       <p className="contact-response">We usually reply within one business day.</p>
     </aside>
@@ -55,6 +52,10 @@ function PageSections({ page, isPortfolio }: { page: SitePage; isPortfolio: bool
               {section.eyebrow && <p className="eyebrow">{section.eyebrow}</p>}
               <h2>{section.title}</h2>
               <p className="section-copy">{section.copy}</p>
+              {page.path === "services" && index === 0 && <ApiDirectory kind="services" embedded showHeading={false} />}
+              {page.path === "services" && index === 2 && <ApiHomeTools fallback={fallbackTools} />}
+              {page.path === "btl-activations" && index === 0 && <ApiDirectory kind="services" serviceSlug="btl-activations" embedded showHeading={false} />}
+              {page.path === "portfolio" && index === 0 && <ApiClientGrid fallbackNames={fallbackClientNames} />}
               {page.path === "about" && section.title === "Experience with a day-one mindset." && <ApiDirectory kind="team" embedded />}
               {page.path === "about" && section.title === "A portfolio built on real partnerships." && <ApiDirectory kind="clients" embedded />}
               {section.items && (
@@ -207,7 +208,7 @@ export function ContentPage({ page }: ContentPageProps) {
           <p className="eyebrow"><span className="eyebrow-dot" /> {page.eyebrow}</p>
           <h1>{page.title}</h1>
           <p className="inner-hero-description">{page.description}</p>
-          {isContact && <a className="button button-dark" href="mailto:james@otscommunications.com">Email OTS <span aria-hidden="true">↗</span></a>}
+          {isContact && <ApiSettings variant="contact-link" />}
           <span className="inner-hero-index">OTS / {page.path.replaceAll("/", " / ").toUpperCase()}</span>
         </div>
         <div className="inner-hero-art" aria-hidden="true"><div /><span>OTS</span></div>
