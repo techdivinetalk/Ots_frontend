@@ -6,6 +6,7 @@
   --ink: #0c1e3e;
   --blue: #2860a8;
   --blue-light: #b6c4a0;
+  --muted: rgba(12, 30, 62, 0.62);
   --line: rgba(12, 30, 62, 0.3);
   --font-sans: var(--font-geist-sans);
 }
@@ -76,9 +77,10 @@ textarea {
   z-index: 20;
   top: 0;
   height: 92px;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid rgba(12, 30, 62, 0.18);
   background: rgba(240, 238, 227, 0.96);
   backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(12, 30, 62, 0.035);
 }
 
 .header-inner {
@@ -172,12 +174,13 @@ textarea {
 .header-cta {
   font-size: 14px;
   font-weight: 700;
-  transition: color 160ms ease;
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
 }
 
 .desktop-nav a[aria-current="page"] {
   position: relative;
   color: var(--blue);
+  font-weight: 800;
 }
 
 .desktop-nav a[aria-current="page"]::after {
@@ -193,6 +196,10 @@ textarea {
 .desktop-nav a:hover,
 .footer-column a:hover {
   color: var(--blue);
+}
+
+.desktop-nav a:hover {
+  transform: translateY(-1px);
 }
 
 .header-cta {
@@ -211,6 +218,12 @@ textarea {
 .header-cta:hover,
 .button-dark:hover {
   background: var(--blue);
+}
+
+.header-cta:hover,
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(12, 30, 62, 0.14);
 }
 
 .mobile-menu {
@@ -1212,12 +1225,14 @@ textarea {
   border-bottom: 1px solid var(--line);
   flex-direction: column;
   align-items: start;
-  transition: background 180ms ease, color 180ms ease;
+  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
 }
 
-a.content-card:hover {
+a.content-card:hover,
+a.content-card:focus-visible {
   background: var(--ink);
   color: var(--paper-light);
+  box-shadow: inset 0 0 0 2px rgba(40, 96, 168, 0.55);
 }
 
 .content-card-index {
@@ -1539,6 +1554,11 @@ a.content-card:hover {
   color: var(--paper-light);
 }
 
+.blog-card:focus-visible {
+  background: var(--ink);
+  color: var(--paper-light);
+}
+
 .blog-card h3 {
   margin: 18px 0 13px;
   font-size: clamp(24px, 2.4vw, 34px);
@@ -1766,11 +1786,38 @@ a.content-card:hover {
   text-align: left;
 }
 
+.form-submit:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
 .form-note {
   margin: 14px 0 0;
   color: rgba(12, 30, 62, 0.72);
   font-size: 10px;
   line-height: 1.5;
+}
+
+.mobile-menu nav a[aria-current="page"] {
+  color: var(--blue);
+  font-weight: 850;
+}
+
+.mobile-menu nav a[aria-current="page"]::before {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: #9db73d;
+  content: "";
+  vertical-align: 1px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 @media (max-width: 1000px) and (min-width: 761px) {
