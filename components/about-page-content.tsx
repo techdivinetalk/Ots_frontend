@@ -29,23 +29,26 @@ const fallbackMembers: Person[] = [
 
 export function AboutPageContent() {
   const [team, setTeam] = useState<Team | null>(null);
+  const [teamError, setTeamError] = useState(false);
 
   useEffect(() => {
     let active = true;
     getApiData<Team>("team").then((data) => {
       if (active) setTeam(data);
-    }).catch(() => undefined);
+    }).catch(() => { if (active) setTeamError(true); });
     return () => { active = false; };
   }, []);
 
   const founder = team?.founder;
-  const members = team?.members?.length
+  const members = team
     ? team.members.map((member) => ({
         ...member,
         photo: member.photo ?? fallbackMembers.find((fallback) => fallback.name === member.name)?.photo ?? null,
       }))
-    : fallbackMembers;
+    : teamError ? fallbackMembers : [];
   const founderPhoto = founder?.photo ?? "/james-varghese.jpg";
+  const founderBio = founder?.bio?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const showApiFounderBio = founderBio && !/^todo$/i.test(founderBio);
 
   return (
     <main className="about-page">
@@ -81,9 +84,15 @@ export function AboutPageContent() {
               <Image className="about-founder-photo" src={founderPhoto} alt={founder?.name ?? "James Varghese"} width={700} height={500} unoptimized />
               <div>
                 <div className="about-founder-bio">
-                  <p>James Varghese is a veteran of the Indian media and advertising industry, with more than 33 years spent leading media strategy, planning and execution across categories and platforms.</p>
-                  <p>He launched OTS Communications in January 2026 after decades of driving strategic media initiatives and building long-standing client relationships. OTS is the direct expression of a conviction formed over those decades: that real results come from strategic clarity, execution rigour and ownership.</p>
-                  <p>His approach is deliberately hands-on — senior involvement on every mandate, close partnership at every stage of the campaign, and accountability for measurable outcomes rather than promises.</p>
+                  {showApiFounderBio ? (
+                    <p>{founderBio}</p>
+                  ) : (
+                    <>
+                      <p>James Varghese is a veteran of the Indian media and advertising industry, with more than 33 years spent leading media strategy, planning and execution across categories and platforms.</p>
+                      <p>He launched OTS Communications in January 2026 after decades of driving strategic media initiatives and building long-standing client relationships. OTS is the direct expression of a conviction formed over those decades: that real results come from strategic clarity, execution rigour and ownership.</p>
+                      <p>His approach is deliberately hands-on — senior involvement on every mandate, close partnership at every stage of the campaign, and accountability for measurable outcomes rather than promises.</p>
+                    </>
+                  )}
                 </div>
                 <a className="text-link" href={founder?.linkedin_url ?? founderLinkedIn} target="_blank" rel="noreferrer">View James on LinkedIn <span aria-hidden="true">↗</span></a>
               </div>
@@ -113,6 +122,8 @@ export function AboutPageContent() {
             <p className="eyebrow">The bench</p>
             <h2>Experience you can put in the room.</h2>
             <p className="about-bench-intro">Leadership is our credibility — specialists across strategy, ATL, digital, on-ground and commercial, with a combined two hundred-plus years of building brands. These are the people you’ll actually work with.</p>
+            {teamError && <p className="api-status" role="status">Live team data is unavailable. Showing the saved team list.</p>}
+            {!team && !teamError && <p aria-live="polite">Loading team from the OTS API…</p>}
             <div className="about-team-grid">
               {members.map((member) => (
                 <article className="about-team-card" key={member.name}>
@@ -123,6 +134,7 @@ export function AboutPageContent() {
                 </article>
               ))}
             </div>
+            {team?.members.length === 0 && !team.founder && <p className="api-status" role="status">The API returned no team members.</p>}
           </div>
         </div>
       </section>

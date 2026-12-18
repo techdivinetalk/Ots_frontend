@@ -1,4 +1,4 @@
-const defaultApiBaseUrl = "http://localhost:8000/api/v1";
+const defaultApiBaseUrl = "https://ots-backend.wasmer.app/api/v1";
 
 export const apiBaseUrl = (
   process.env.NEXT_PUBLIC_API_BASE_URL || defaultApiBaseUrl
@@ -7,12 +7,18 @@ export const apiBaseUrl = (
 export type ApiEnvelope<T> = { data: T };
 
 export async function getApiData<T>(path: string): Promise<T> {
-  const response = await fetch(`${apiBaseUrl}/${path.replace(/^\/+/, "")}`, {
-    headers: { Accept: "application/json" },
-  });
+  let response: Response;
+  for (let attempt = 0; ; attempt += 1) {
+    response = await fetch(`${apiBaseUrl}/${path.replace(/^\/+/, "")}`, {
+      headers: { Accept: "application/json" },
+    });
 
-  if (!response.ok) {
-    throw new Error(`API request failed (${response.status})`);
+    if (response.ok) break;
+    if (response.status < 500 || attempt >= 1) {
+      throw new Error(`API request failed (${response.status})`);
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 250));
   }
 
   const result = (await response.json()) as ApiEnvelope<T>;

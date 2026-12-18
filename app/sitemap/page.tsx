@@ -91,7 +91,7 @@ export default function Page() {
         <div className="content-wrap inner-hero-inner">
           <div className="breadcrumbs"><Link href="/">Home</Link><span>/</span><span>Page index</span></div>
           <p className="eyebrow"><span className="eyebrow-dot" /> Website directory</p>
-          <h1>Every page.</h1>
+          <h1>Every public page.</h1>
           <p className="inner-hero-description">A clear index of the OTS Communications website.</p>
           <span className="inner-hero-index">OTS / SITEMAP</span>
         </div>
