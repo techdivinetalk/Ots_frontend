@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { blogPosts } from "@/lib/blog";
+import { BlogListing } from "@/components/blog-listing";
 import { absoluteSiteUrl, organizationId, websiteId } from "@/lib/site-seo";
 
 export const metadata: Metadata = {
@@ -10,7 +10,6 @@ export const metadata: Metadata = {
 };
 
 export default function BlogListingPage() {
-  const [featured, ...posts] = blogPosts;
   const pageUrl = absoluteSiteUrl("/blog/");
 
   return (
@@ -35,13 +34,6 @@ export default function BlogListingPage() {
                 "@id": `${pageUrl}#blog`,
                 name: "OTS Communications Blog",
                 publisher: { "@id": organizationId },
-                blogPost: blogPosts.map((post) => ({
-                  "@type": "BlogPosting",
-                  headline: post.title,
-                  description: post.excerpt,
-                  url: absoluteSiteUrl(`/blog/${post.slug}/`),
-                  datePublished: post.date,
-                })),
               },
             ],
           }).replace(/</g, "\\u003c"),
@@ -58,37 +50,7 @@ export default function BlogListingPage() {
         <div className="inner-hero-art" aria-hidden="true"><div /><span>OTS</span></div>
       </section>
 
-      <section className="blog-listing content-wrap">
-        <div className="blog-listing-heading">
-          <h2>Latest articles</h2>
-          <span>{blogPosts.length} stories</span>
-        </div>
-
-        {featured && (
-          <article className="blog-featured">
-            <div className="blog-featured-art" aria-hidden="true" />
-            <div className="blog-featured-copy">
-              <p className="eyebrow">{featured.category}</p>
-              <h2>{featured.title}</h2>
-              <p>{featured.excerpt}</p>
-              <div className="blog-meta"><span>{featured.date}</span><span>{featured.readTime}</span></div>
-              <Link className="blog-featured-link" href={`/blog/${featured.slug}/`}>Read article ↗</Link>
-            </div>
-          </article>
-        )}
-
-        <div className="blog-grid">
-          {posts.map((post) => (
-            <Link className="blog-card" href={`/blog/${post.slug}/`} key={post.slug}>
-              <p className="eyebrow">{post.category}</p>
-              <h3>{post.title}</h3>
-              <p>{post.excerpt}</p>
-              <div className="blog-meta"><span>{post.date}</span><span>{post.readTime}</span></div>
-              <span className="blog-card-arrow" aria-hidden="true">↗</span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <BlogListing />
 
       <section className="page-cta content-wrap">
         <div>
