@@ -9,6 +9,8 @@ export type BlogPost = {
   sections: { title: string; copy: string; points?: string[] }[];
 };
 
+
+
 export const blogPosts: BlogPost[] = [
   {
     slug: "planning-a-btl-activation",
