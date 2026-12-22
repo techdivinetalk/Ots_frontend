@@ -10,7 +10,6 @@ export type BlogPost = {
 };
 
 
-
 export const blogPosts: BlogPost[] = [
   {
     slug: "planning-a-btl-activation",
