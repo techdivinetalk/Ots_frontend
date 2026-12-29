@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createElement, type ReactNode } from "react";
 import Link from "next/link";
 import { getApiData } from "@/lib/ots-api";
 
@@ -11,15 +12,34 @@ type PolicyDetails = {
   updated_at?: string;
 };
 
-function policyText(content: string) {
-  return content
-    .replace(/<\/(p|li|h[1-6]|div)>/gi, "\n\n")
-    .replace(/<br\s*\/?\s*>/gi, "\n")
-    .replace(/<[^>]*>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">");
+function renderPolicyContent(content: string): ReactNode {
+  const document = new DOMParser().parseFromString(content, "text/html");
+  const allowedTags = new Set([
+    "p", "h2", "h3", "h4", "ul", "ol", "li", "strong", "b", "em", "i", "br", "a",
+  ]);
+
+  function renderNode(node: Node, key: string): ReactNode {
+    if (node.nodeType === Node.TEXT_NODE) return node.textContent;
+    if (node.nodeType !== Node.ELEMENT_NODE) return null;
+
+    const element = node as HTMLElement;
+    const tag = element.tagName.toLowerCase();
+    const children = Array.from(element.childNodes).map((child, index) => renderNode(child, `${key}-${index}`));
+    if (!allowedTags.has(tag)) return children;
+    if (tag === "br") return createElement("br", { key });
+
+    if (tag === "a") {
+      const href = element.getAttribute("href")?.trim();
+      const safeHref = href && /^(https?:|mailto:|\/|#)/i.test(href) ? href : undefined;
+      return safeHref
+        ? createElement("a", { href: safeHref, key }, children)
+        : createElement("span", { key }, children);
+    }
+
+    return createElement(tag, { key }, children);
+  }
+
+  return Array.from(document.body.childNodes).map((node, index) => renderNode(node, `policy-${index}`));
 }
 
 export function ApiPolicyDetail({ slug }: { slug: string }) {
@@ -70,7 +90,7 @@ export function ApiPolicyDetail({ slug }: { slug: string }) {
         {noData && <p className="api-status" role="status">No data found.</p>}
         {policy && (
           <article className="api-policy-content">
-            <div>{policyText(policy.content)}</div>
+            <div>{renderPolicyContent(policy.content)}</div>
             {policy.updated_at && <small>Updated {new Date(policy.updated_at).toLocaleDateString()}</small>}
           </article>
         )}

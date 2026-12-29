@@ -12,6 +12,33 @@ function apiText(value: string | null | undefined) {
   return text || null;
 }
 
+function renderFounderBio(value: string) {
+  const paragraphs = value
+    .split(/<\/?p\b[^>]*>/i)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+
+  return paragraphs.map((paragraph, paragraphIndex) => {
+    const parts = paragraph.split(/(<\/?strong\b[^>]*>)/i);
+    let isStrong = false;
+    const content = parts.map((part, partIndex) => {
+      if (/^<strong\b/i.test(part)) {
+        isStrong = true;
+        return null;
+      }
+      if (/^<\/strong\b/i.test(part)) {
+        isStrong = false;
+        return null;
+      }
+      return isStrong
+        ? <strong key={partIndex}>{part}</strong>
+        : part;
+    });
+
+    return <p key={paragraphIndex}>{content}</p>;
+  });
+}
+
 export function AboutPageContent() {
   const [team, setTeam] = useState<ApiTeam | null>(null);
   const [teamError, setTeamError] = useState(false);
@@ -77,7 +104,7 @@ export function AboutPageContent() {
                   <div>
                     <div className="about-founder-bio">
                       {founderBio ? (
-                        <p>{founderBio}</p>
+                        renderFounderBio(founder?.bio ?? "")
                       ) : showSavedTeam ? (
                         <>
                           <p>James Varghese is a veteran of the Indian media and advertising industry, with more than 33 years spent leading media strategy, planning and execution across categories and platforms.</p>

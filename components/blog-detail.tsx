@@ -4,8 +4,41 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { createElement, type ReactNode } from "react";
 import { getBlogPost, type BlogPost } from "@/lib/blog";
 import { absoluteSiteUrl, organizationId, websiteId } from "@/lib/site-seo";
+
+function renderBlogHtml(content: string): ReactNode {
+  const document = new DOMParser().parseFromString(content, "text/html");
+  const allowedTags = new Set(["p", "h2", "h3", "h4", "ul", "ol", "li", "strong", "b", "em", "i", "br", "a"]);
+
+  function renderNode(node: Node, key: string): ReactNode {
+    if (node.nodeType === Node.TEXT_NODE) return node.textContent;
+    if (node.nodeType !== Node.ELEMENT_NODE) return null;
+
+    const element = node as HTMLElement;
+    const tag = element.tagName.toLowerCase();
+    const children = Array.from(element.childNodes).map((child, index) => renderNode(child, `${key}-${index}`));
+    if (!allowedTags.has(tag)) return children;
+    if (tag === "br") return createElement("br", { key });
+
+    if (tag === "a") {
+      const href = element.getAttribute("href")?.trim();
+      const safeHref = href && /^(https?:|mailto:|\/|#)/i.test(href) ? href : undefined;
+      return safeHref
+        ? createElement("a", { href: safeHref, key }, children)
+        : createElement("span", { key }, children);
+    }
+
+    return createElement(tag, { key }, children);
+  }
+
+  const nodes = Array.from(document.body.childNodes);
+  if (nodes.length === 1 && nodes[0].nodeType === Node.TEXT_NODE) {
+    return createElement("p", null, nodes[0].textContent);
+  }
+  return nodes.map((node, index) => renderNode(node, `blog-${index}`));
+}
 
 export function BlogDetail({ slug }: { slug: string }) {
   const [post, setPost] = useState<BlogPost | null>(null);
@@ -92,7 +125,7 @@ export function BlogDetail({ slug }: { slug: string }) {
           <div className="breadcrumbs"><Link href="/">Home</Link><span>/</span><Link href="/blog/">Blog</Link><span>/</span><span>{category}</span></div>
           <p className="eyebrow"><span className="eyebrow-dot" /> {category}</p>
           <h1>{post.title}</h1>
-          {post.excerpt && <p className="inner-hero-description">{post.excerpt}</p>}
+          {post.excerpt && <div className="inner-hero-description blog-detail-excerpt">{renderBlogHtml(post.excerpt)}</div>}
           <span className="inner-hero-index">OTS / BLOG{post.readTime ? ` / ${post.readTime.toUpperCase()}` : ""}</span>
         </div>
       </section>
@@ -125,7 +158,7 @@ export function BlogDetail({ slug }: { slug: string }) {
             {(post.sections ?? []).map((section) => (
               <section className="blog-detail-section" key={section.title}>
                 <h2>{section.title}</h2>
-                <p>{section.copy}</p>
+                <div className="blog-detail-section-copy">{renderBlogHtml(section.copy)}</div>
                 {section.points && <ul>{section.points.map((point) => <li key={point}>{point}</li>)}</ul>}
               </section>
             ))}

@@ -1284,6 +1284,9 @@ a.content-card:focus-visible {
 .api-policy-list { display: flex; flex-wrap: wrap; gap: 12px; }
 .api-policy-content { width: 100%; margin-top: 20px; padding: 24px; border: 1px solid var(--line); white-space: pre-wrap; line-height: 1.7; }
 .api-policy-content h3 { margin-top: 0; }
+.api-policy-content a { color: var(--blue); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.api-policy-content a:hover { color: var(--ink); }
+.api-policy-content a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .api-policy-content small { display: block; margin-top: 20px; color: var(--muted); }
 .api-directory .detail-list { margin-bottom: 0; }
 .service-tag-list {
@@ -1655,6 +1658,9 @@ a.content-card:focus-visible {
   max-width: 700px;
 }
 
+.blog-detail-excerpt > p { margin: 0 0 12px; }
+.blog-detail-excerpt > p:last-child { margin-bottom: 0; }
+
 .blog-detail-cover {
   width: 100%;
   margin: 40px 0 0;
@@ -1727,11 +1733,20 @@ a.content-card:focus-visible {
   line-height: 1.05;
 }
 
-.blog-detail-section > p {
+.blog-detail-section-copy > p {
   margin: 0;
   font-size: clamp(17px, 2vw, 20px);
   line-height: 1.75;
 }
+
+.blog-detail-section-copy > p + p { margin-top: 18px; }
+.blog-detail-section-copy h3, .blog-detail-section-copy h4 { margin: 30px 0 12px; letter-spacing: -0.035em; line-height: 1.2; }
+.blog-detail-section-copy h3 { font-size: 25px; }
+.blog-detail-section-copy h4 { font-size: 20px; }
+.blog-detail-section-copy a { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.blog-detail-section-copy a:hover { color: var(--ink); }
+.blog-detail-section-copy ul, .blog-detail-section-copy ol { margin: 18px 0; padding-left: 24px; }
+.blog-detail-section-copy li { margin: 8px 0; line-height: 1.6; }
 
 .blog-detail-section ul {
   margin: 25px 0 0;
