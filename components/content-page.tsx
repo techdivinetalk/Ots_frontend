@@ -35,7 +35,6 @@ function ContactDetails() {
       <p className="eyebrow">Reach us directly</p>
       <h2>Let&apos;s make something people remember.</h2>
       <ApiSettings variant="contact" />
-      <ApiDirectory kind="team" embedded />
       <p className="contact-response">We usually reply within one business day.</p>
     </aside>
   );
