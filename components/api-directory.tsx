@@ -206,7 +206,7 @@ export function ApiHomeServices({ fallback }: { fallback: { number: string; titl
         return {
           number: String(index + 1).padStart(2, "0"),
           title: service.title,
-          detail: service.short_description,
+          detail: service.description,
           href: service.slug === "btl-activations" ? "/btl-activations/" : "/services/",
         };
       })
